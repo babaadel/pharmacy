@@ -1458,6 +1458,6 @@ var h0=location.hash.slice(1);if(h0==='pos')h0='cash';if(V[h0])cur=h0;
 buildNav();brandSync();netSync();render();getSample();
 })();
 </script>
-<script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').then(function(){return navigator.serviceWorker.ready;}).then(function(r){if(r&&r.active)r.active.postMessage('precache-ocr');}).catch(function(){});});}</script>
+<script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.addEventListener('message',function(e){if(e.data==='update-ready'&&!document.getElementById('upd')){var b=document.createElement('button');b.id='upd';b.textContent='تتوفر نسخة جديدة من البرنامج — اضغط هنا للتحديث';b.style.cssText='position:fixed;z-index:99;bottom:60px;left:12px;right:12px;margin:auto;max-width:440px;padding:13px 16px;border:0;border-radius:14px;background:#0c6b63;color:#fff;font:600 15px system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.3);cursor:pointer';b.onclick=function(){location.reload();};document.body.appendChild(b);}});window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').then(function(){return navigator.serviceWorker.ready;}).then(function(r){if(r&&r.active)r.active.postMessage('precache-ocr');}).catch(function(){});});}</script>
 </body>
 </html>
