@@ -1,0 +1,37 @@
+# يجلب ملفات محرك القراءة (Tesseract.js) إلى مجلد vendor ليعمل التطبيق بدون إنترنت.
+# يعمل تلقائياً مرة واحدة عند رفع هذا الملف، ويمكن تشغيله يدوياً من تبويب Actions.
+name: vendor-ocr
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/vendor-ocr.yml'
+permissions:
+  contents: write
+jobs:
+  vendor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Download Tesseract.js files
+        run: |
+          mkdir -p /tmp/ocr && cd /tmp/ocr && npm init -y >/dev/null
+          npm install tesseract.js@5 tesseract.js-core@5
+          cd "$GITHUB_WORKSPACE"
+          mkdir -p vendor/tesseract/core vendor/tesseract/lang
+          cp /tmp/ocr/node_modules/tesseract.js/dist/tesseract.min.js vendor/tesseract/
+          cp /tmp/ocr/node_modules/tesseract.js/dist/worker.min.js vendor/tesseract/
+          cp /tmp/ocr/node_modules/tesseract.js-core/tesseract-core* vendor/tesseract/core/
+          cp /tmp/ocr/node_modules/tesseract.js/package.json vendor/tesseract/tesseract-js-package.json
+          cp /tmp/ocr/node_modules/tesseract.js-core/package.json vendor/tesseract/tesseract-js-core-package.json
+          (cd vendor/tesseract && find . -type f \( -name '*.js' -o -name '*.wasm' -o -name '*.traineddata' \) | sed 's|^\./||' | sort | jq -R . | jq -s .) > vendor/tesseract/files.json
+          ls -laR vendor | head -50
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A vendor
+          git diff --cached --quiet && echo "nothing to commit" || (git commit -m "vendor: Tesseract.js للقراءة بدون إنترنت" && git push)
