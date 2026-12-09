@@ -927,15 +927,16 @@ function ocrFile(file){return loadBmp(file).then(function(b){
   var quick=function(deg){var c=rotCanvas(b,deg,1100);binarize(c);return ocrCanvas(c).then(function(r){return {deg:deg,sc:ocrScore(r)};});};
   return quick(cands[0]).then(function(a){if(a.sc>=14)return a.deg;return quick(cands[1]).then(function(z){return z.sc>a.sc?z.deg:a.deg;});})
   .then(function(deg){var c=rotCanvas(b,deg,OCR.long);binarize(c);return ocrCanvas(c);})
-  .then(function(r){try{if(b.close)b.close();}catch(e){}return r;});});}
+  .then(function(r){try{if(b.close)b.close();}catch(e){}if(window.__SAY_TEST)(window.__ocrTexts=window.__ocrTexts||[]).push(r.text);return r;});});}
 
 /* من نص OCR إلى بنود الفاتورة. الأرقام تُصحَّح بقاعدة: الكمية × السعر = المبلغ */
 var OCR_HDR=/grossiste|mauritanie|t[ée]l[ée]phone|t[ée]l[ée]copie|courriel|r[ée]f[ée]rence|d[ée]signation|num[ée]ro|client|facture|montant|unitaire|remise|total|\btva\b|net [àa] payer|arr[êe]t|signature|\bdate\b|nouakchott|nktt/i;
-var OCR_DATE_PAT='\\d{1,2}\\s*[\\/.\\-]\\s*\\d{1,2}\\s*[\\/.\\-]\\s*\\d{2,4}|[0-9oOiIlL]{6,8}';
+var OCR_DATE_PAT='\\d{1,2}\\s*[\\/.\\-]\\s*\\d{1,2}\\s*[\\/.\\-]\\s*\\d{2,4}|\\d{2}[\\/.\\-]\\d{4}|[0-9oOiIlL]{6,8}';
 var OCR_DATE_TOK=new RegExp('(?:^|\\s)('+OCR_DATE_PAT+')(?=\\s|$)','g');
 function ocrDate(s){var t=String(s||'').replace(/[oO]/g,'0').replace(/[iIlL|]/g,'1').replace(/\s+/g,''),m;
   if((t.match(/\d/g)||[]).length<4)return '';
   if((m=t.match(/^(\d{2})[\/.\-]?(\d{2})[\/.\-]?(\d{4}|\d{2})$/))){var d=+m[1],mo=+m[2],y=+m[3];if(y<100)y+=2000;if(d>=1&&d<=31&&mo>=1&&mo<=12&&y>=2015&&y<=2045)return pad(d)+'/'+pad(mo)+'/'+y;}
+  if((m=t.match(/^(\d{2})[\/.\-](\d{2})(\d{2})$/))&&+m[2]>=1&&+m[2]<=12&&+m[1]>=1&&+m[1]<=31&&+m[3]>=15&&+m[3]<=45)return pad(+m[1])+'/'+pad(+m[2])+'/'+(2000+ +m[3]);
   if((m=t.match(/^(\d{2})[\/.\-](\d{4}|\d{2})$/))){var mo2=+m[1],y2=+m[2];if(y2<100)y2+=2000;if(mo2>=1&&mo2<=12&&y2>=2015&&y2<=2045)return pad(mo2)+'/'+y2;}
   return '';}
 function ocrFindDate(s){var m,r=new RegExp(OCR_DATE_TOK.source,'g'),d;while((m=r.exec(s))){d=ocrDate(m[1]);if(d)return d;}return '';}
@@ -960,7 +961,7 @@ function ocrTriples(toks){var decs=toks.filter(function(t){return t.kind==='dec'
     ints.forEach(function(q){if(q.id===t.id||q.id===p.id)return;var err=Math.abs(q.v*p.v-t.v)/t.v;if(err>0.04)return;
       var ls=[q.line,p.line,t.line],sp=Math.max.apply(0,ls)-Math.min.apply(0,ls);if(sp>3)return;
       var pen=(p.der?0.003:0)+(t.der?0.003:0)+(pos(q)>pos(p)?0.004:0)+(pos(p)>pos(t)?0.004:0);
-      cand.push({q:q.v,p:p.v,t:t.v,err:err,sp:sp,pen:pen,ids:[q.id,p.id,t.id],line:(ls[0]+ls[1]+ls[2])/3,strict:err<=0.006});});});});
+      cand.push({q:q.v,p:p.v,t:t.v,err:err,sp:sp,pen:pen,ids:[q.id,p.id,t.id],line:ls.slice().sort(function(a,b){return a-b;})[1],strict:err<=0.006});});});});
   cand.sort(function(a,b){return (a.strict===b.strict?0:a.strict?-1:1)||(a.err+0.01*a.sp+a.pen)-(b.err+0.01*b.sp+b.pen);});
   var used={},out=[];cand.forEach(function(c){if(c.ids.some(function(i){return used[i];}))return;c.ids.forEach(function(i){used[i]=1;});out.push(c);});
   var part=[];ints.forEach(function(q){if(used[q.id]||q.v>9999)return;decs.forEach(function(p){if(used[p.id]||p.der||p.line!==q.line||p.x<=q.x||p.x-q.x>40)return;part.push({q:q.v,p:p.v,t:null,err:1,sp:0,pen:0,ids:[q.id,p.id],line:q.line,strict:false,partial:true,d:p.x-q.x});});});
@@ -995,7 +996,7 @@ function parseInvoiceText(text){
   for(a=0;a<=R;a++)for(b=0;b<=T;b++){var cur=dp[a][b];if(cur>=INF)continue;
     if(a<R&&cur+4<dp[a+1][b]){dp[a+1][b]=cur+4;pick[a+1][b]=0;}
     if(b<T&&cur<dp[a][b+1]){dp[a][b+1]=cur;pick[a][b+1]=2;}
-    if(a<R&&b<T){var c2=cur+Math.abs(tr[b].line-(rows[a].i+0.5));if(c2<dp[a+1][b+1]){dp[a+1][b+1]=c2;pick[a+1][b+1]=1;}}}
+    if(a<R&&b<T){var lo=rows[a].i-1.5,hi=(a+1<R?rows[a+1].i:rows[a].i+4)-0.5,L=tr[b].line,c2=cur+Math.max(0,lo-L,L-hi)+0.05*Math.abs(L-(rows[a].i+0.5));if(c2<dp[a+1][b+1]){dp[a+1][b+1]=c2;pick[a+1][b+1]=1;}}}
   var asg=new Array(R),x=R,y=T;while(x>0||y>0){var pk=pick[x][y];if(x>0&&y>0&&pk===1){asg[x-1]=tr[y-1];x--;y--;}else if(x>0&&pk===0){asg[x-1]=null;x--;}else if(y>0&&pk===2)y--;else break;}
   var firstLot=-1;rows.forEach(function(r,k){if(firstLot<0&&r.lot)firstLot=k;});
   var res=[];rows.forEach(function(r,k){var t=asg[k];if(!r.lot&&!t&&(firstLot<0||k<firstLot))return;

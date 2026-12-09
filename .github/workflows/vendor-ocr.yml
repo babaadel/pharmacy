@@ -24,10 +24,12 @@ jobs:
           mkdir -p vendor/tesseract/core vendor/tesseract/lang
           cp /tmp/ocr/node_modules/tesseract.js/dist/tesseract.min.js vendor/tesseract/
           cp /tmp/ocr/node_modules/tesseract.js/dist/worker.min.js vendor/tesseract/
-          cp /tmp/ocr/node_modules/tesseract.js-core/tesseract-core* vendor/tesseract/core/
+          rm -rf vendor/tesseract/core && mkdir -p vendor/tesseract/core
+          cp /tmp/ocr/node_modules/tesseract.js-core/tesseract-core-simd-lstm.wasm.js vendor/tesseract/core/
+          cp /tmp/ocr/node_modules/tesseract.js-core/tesseract-core-lstm.wasm.js vendor/tesseract/core/
           cp /tmp/ocr/node_modules/tesseract.js/package.json vendor/tesseract/tesseract-js-package.json
           cp /tmp/ocr/node_modules/tesseract.js-core/package.json vendor/tesseract/tesseract-js-core-package.json
-          (cd vendor/tesseract && find . -type f \( -name '*.js' -o -name '*.wasm' -o -name '*.traineddata' \) | sed 's|^\./||' | sort | jq -R . | jq -s .) > vendor/tesseract/files.json
+          printf '[\n  "tesseract.min.js",\n  "worker.min.js",\n  "core/tesseract-core-simd-lstm.wasm.js",\n  "lang/fra.traineddata"\n]\n' > vendor/tesseract/files.json
           ls -laR vendor | head -50
       - name: Commit
         run: |
