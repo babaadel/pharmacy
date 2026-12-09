@@ -353,7 +353,7 @@ var LOGO='<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><re
 /* ================= data ================= */
 var S=null, cur='home';
 var pos={q:'',cat:'all',cart:[],disc:0,mode:'cash',cust:'',paid:0,open:false};
-var scan={files:[],urls:[],stage:'pick',caps:null,err:'',ctl:null,rows:[],sup:'',supName:'',inv:'',paid:'',readTotal:null,engine:'',local:false};
+var scan={files:[],urls:[],stage:'pick',caps:null,err:'',ctl:null,rows:[],sup:'',supName:'',inv:'',paid:'',readTotal:null,engine:'',local:false,ocrText:''};
 var ui={cashDay:'',stockQ:'',stockF:'all',salesQ:'',salesF:'all',debt:'c',period:7};
 
 function load(){try{var r=localStorage.getItem(KEY);if(r){var d=JSON.parse(r);if(d&&Array.isArray(d.meds)&&Array.isArray(d.invoices))return normalize(d);}}catch(e){}return null;}
@@ -884,7 +884,7 @@ function expenseForm(k,inline){return '<form class="fg" data-form="expense" data
 function changeForm(k){return '<form class="fg" data-form="change" data-k="'+k+'"><label class="f full"><span>الحركة</span><select class="in" name="dir"><option value="change_out">خرجت من الصندوق للفكّة</option><option value="change_in">عادت إلى الصندوق قطعاً</option></select></label><label class="f full"><span>المبلغ (أوقية)</span><input class="in" name="amount" type="number" min="1" inputmode="numeric" required></label><label class="f full"><span>ملاحظة (اختياري)</span><input class="in" name="note"></label><div class="fx" style="grid-column:1/-1"><button class="btn" type="button" data-act="close">إلغاء</button><button class="btn primary" type="submit">تسجيل</button></div></form>';}
 
 /* ---- قراءة الفاتورة على الجهاز (OCR مجاني، يعمل بدون إنترنت) ---- */
-var OCR={dir:'vendor/tesseract/',avail:null,w:null,onp:null,long:(window.__OCR_LONG||2400)};
+var OCR={dir:'vendor/tesseract/',avail:null,w:null,onp:null,long:(window.__OCR_LONG||3200)};
 function absUrl(p){return new URL(p,location.href).href;}
 function ocrAvail(){if(OCR.avail)return OCR.avail;
   OCR.avail=new Promise(function(ok){
@@ -902,9 +902,17 @@ function loadBmp(f){
   var fb=function(){return new Promise(function(ok,no){var im=new Image();im.onload=function(){ok(im);};im.onerror=function(){no({code:'image_rejected'});};im.src=URL.createObjectURL(f);});};
   if(!window.createImageBitmap)return fb();
   return createImageBitmap(f,{imageOrientation:'from-image'}).catch(fb);}
-function rotCanvas(b,deg,long){var sw=b.naturalWidth||b.width,sh=b.naturalHeight||b.height,k=Math.min(1.5,long/Math.max(sw,sh)),w=Math.max(1,Math.round(sw*k)),h=Math.max(1,Math.round(sh*k)),
-    c=document.createElement('canvas'),swap=deg===90||deg===270;c.width=swap?h:w;c.height=swap?w:h;
-  var x=c.getContext('2d',{willReadFrequently:true});x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.translate(c.width/2,c.height/2);x.rotate(deg*Math.PI/180);x.drawImage(b,-w/2,-h/2,w,h);return c;}
+function rotCanvas(b,deg,long,crop){var sw=b.naturalWidth||b.width,sh=b.naturalHeight||b.height,swap=deg===90||deg===270,RW=swap?sh:sw,RH=swap?sw:sh,
+    cr=crop||{x0:0,y0:0,x1:1,y1:1},cw=(cr.x1-cr.x0)*RW,ch=(cr.y1-cr.y0)*RH,k=Math.min(1.5,long/Math.max(cw,ch)),
+    c=document.createElement('canvas');c.width=Math.max(1,Math.round(cw*k));c.height=Math.max(1,Math.round(ch*k));
+  var x=c.getContext('2d',{willReadFrequently:true});x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+  x.translate(-cr.x0*RW*k,-cr.y0*RH*k);x.translate(RW*k/2,RH*k/2);x.rotate(deg*Math.PI/180);x.drawImage(b,-sw*k/2,-sh*k/2,sw*k,sh*k);return c;}
+/* يقصّ الهوامش حول الكتابة ليكبر النص عند التصوير من بعيد */
+function inkBox(pr,W,H){var q=function(a,n){var t=0,i,c=0,lo=-1,hi=n-1;for(i=0;i<n;i++)t+=a[i];if(t<50)return null;
+    for(i=0;i<n;i++){c+=a[i];if(lo<0&&c>=t*0.005)lo=i;if(c>=t*0.995){hi=i;break;}}return [lo,hi];};
+  var ry=q(pr.rows,H),rx=q(pr.cols,W);if(!ry||!rx)return null;
+  var x0=Math.max(0,rx[0]/W-0.04),x1=Math.min(1,(rx[1]+1)/W+0.04),y0=Math.max(0,ry[0]/H-0.04),y1=Math.min(1,(ry[1]+1)/H+0.04);
+  if((x1-x0)*(y1-y0)>0.85||x1-x0<0.25||y1-y0<0.25)return null;return {x0:x0,y0:y0,x1:x1,y1:y1};}
 function otsuInk(h,n){var p=new Float64Array(256),w=new Float64Array(256),mu=new Float64Array(256),i,a=0,s=0;
   for(i=0;i<256;i++){p[i]=h[i]/n;a+=p[i];s+=p[i]*i;w[i]=a;mu[i]=s;}
   var mt=mu[255],best=-1,t1=100;
@@ -915,18 +923,24 @@ function otsuInk(h,n){var p=new Float64Array(256),w=new Float64Array(256),mu=new
 /* أبيض وأسود: يزيل الظلال الرمادية خلف الأسطر ويُبقي الحبر الأسود فقط */
 function binarize(c){var x=c.getContext('2d',{willReadFrequently:true}),im=x.getImageData(0,0,c.width,c.height),d=im.data,W=c.width,H=c.height,n=W*H,g=new Uint8Array(n),h=new Uint32Array(256),i,j;
   for(i=0,j=0;i<n;i++,j+=4){var v=(d[j]*299+d[j+1]*587+d[j+2]*114)/1000|0;g[i]=v;h[v]++;}
-  var T=Math.max(70,Math.min(150,otsuInk(h,n))),rows=new Uint32Array(H),cols=new Uint32Array(W);
+  var c1=0,p1=0,p99=255,acc=0;for(i=0;i<256;i++){acc+=h[i];if(!c1&&acc>=n*0.001){p1=i;c1=1;}if(acc>=n*0.99){p99=i;break;}}
+  var span=Math.max(60,p99-p1),h2=new Uint32Array(256);
+  for(i=0;i<n;i++){var nv=(g[i]-p1)*255/span;nv=nv<0?0:nv>255?255:nv|0;g[i]=nv;h2[nv]++;}
+  var T=Math.max(70,Math.min(150,otsuInk(h2,n))),rows=new Uint32Array(H),cols=new Uint32Array(W);
   for(i=0,j=0;i<n;i++,j+=4){var o=g[i]<T?0:255;d[j]=d[j+1]=d[j+2]=o;d[j+3]=255;if(!o){rows[(i/W)|0]++;cols[i%W]++;}}
   x.putImageData(im,0,0);return {rows:rows,cols:cols};}
 function cvOf(a){var n=a.length,m=0,v=0,i;for(i=0;i<n;i++)m+=a[i];m/=n;if(m<=0)return 0;for(i=0;i<n;i++)v+=(a[i]-m)*(a[i]-m);return Math.sqrt(v/n)/m;}
 function ocrCanvas(c){return ocrWorker().then(function(w){return w.recognize(c);}).then(function(r){var d=(r&&r.data)||{};return {text:d.text||'',conf:+d.confidence||0};});}
-function ocrScore(r){var m=r.text.match(/[A-Za-zÀ-ÿ]{4,}/g);return (m?m.length:0)*(r.conf>0?r.conf:30)/100;}
-/* يحدد اتجاه النص تلقائياً (الصورة جانبية أو مقلوبة) ثم يقرأ بدقة كاملة */
+function ocrScore(r){var t=r.text||'',m=t.match(/[A-Za-zÀ-ÿ]{4,}/g),d=t.match(/\d+,\d{2}\b/g);
+  return (m?m.length:0)*(r.conf>0?r.conf:30)/100+(/\bLOT\b/i.test(t)?8:0)+(/\bEXP\b/i.test(t)?8:0)+Math.min(10,d?d.length:0);}
+/* يحدد اتجاه النص تلقائياً (الصورة جانبية أو مقلوبة) ثم يقصّ الهوامش ويقرأ بدقة كاملة */
 function ocrFile(file){return loadBmp(file).then(function(b){
-  var sm=rotCanvas(b,0,900),pr=binarize(sm),horiz=cvOf(pr.rows)>=cvOf(pr.cols),cands=horiz?[0,180]:[270,90];
-  var quick=function(deg){var c=rotCanvas(b,deg,1100);binarize(c);return ocrCanvas(c).then(function(r){return {deg:deg,sc:ocrScore(r)};});};
-  return quick(cands[0]).then(function(a){if(a.sc>=14)return a.deg;return quick(cands[1]).then(function(z){return z.sc>a.sc?z.deg:a.deg;});})
-  .then(function(deg){var c=rotCanvas(b,deg,OCR.long);binarize(c);return ocrCanvas(c);})
+  var sm=rotCanvas(b,0,900),pr=binarize(sm),horiz=cvOf(pr.rows)>=cvOf(pr.cols),order=horiz?[0,180,270,90]:[270,90,0,180],best=null;
+  var prep=function(deg,long){var c1=rotCanvas(b,deg,1100),p1=binarize(c1),box=inkBox(p1,c1.width,c1.height),c=rotCanvas(b,deg,long,box);binarize(c);if(window.__SAY_TEST&&long>=OCR.long)window.__lastCv=c.toDataURL('image/png');return c;};
+  var quick=function(deg){return ocrCanvas(prep(deg,1500)).then(function(r){return {deg:deg,sc:ocrScore(r)};});};
+  var tryNext=function(i){if(i>=order.length)return Promise.resolve(best.deg);return quick(order[i]).then(function(a){if(!best||a.sc>best.sc)best=a;return a.sc>=22?best.deg:tryNext(i+1);});};
+  return tryNext(0)
+  .then(function(deg){return ocrCanvas(prep(deg,OCR.long));})
   .then(function(r){try{if(b.close)b.close();}catch(e){}if(window.__SAY_TEST)(window.__ocrTexts=window.__ocrTexts||[]).push(r.text);return r;});});}
 
 /* من نص OCR إلى بنود الفاتورة. الأرقام تُصحَّح بقاعدة: الكمية × السعر = المبلغ */
@@ -989,18 +1003,22 @@ function parseInvoiceText(text){
     r.lot=lot;r.exp=exp;r.valid=!!(lot||exp);
     var nm=r.o.rest.replace(/\s+/g,' ').trim(),pv;do{pv=nm;nm=nm.replace(/\s[\d\s,.]*$/,'').replace(/\s+([^A-Za-z0-9]{1,2}|[À-ÿ])$/,'').replace(/[\s:;.,\-]+$/,'');}while(nm!==pv);
     r.name=nm.replace(/^[^A-Za-z0-9À-ÿ(]+/,'').trim();});
-  rows=rows.filter(function(r){return r.valid&&r.name.length>=3;});
-  var tr=ocrTriples(toks);if(window.__SAY_TEST)window.__sayDbg={toks:toks,tr:tr,rows:rows.map(function(r){return {i:r.i,name:r.name,lot:r.lot,exp:r.exp};}),start:start};
-  var R=rows.length,T=tr.length,INF=1e9,dp=[],pick=[],a,b;
-  for(a=0;a<=R;a++){dp[a]=[];pick[a]=[];for(b=0;b<=T;b++){dp[a][b]=INF;pick[a][b]=0;}}dp[0][0]=0;
-  for(a=0;a<=R;a++)for(b=0;b<=T;b++){var cur=dp[a][b];if(cur>=INF)continue;
-    if(a<R&&cur+4<dp[a+1][b]){dp[a+1][b]=cur+4;pick[a+1][b]=0;}
-    if(b<T&&cur<dp[a][b+1]){dp[a][b+1]=cur;pick[a][b+1]=2;}
-    if(a<R&&b<T){var lo=rows[a].i-1.5,hi=(a+1<R?rows[a+1].i:rows[a].i+4)-0.5,L=tr[b].line,c2=cur+Math.max(0,lo-L,L-hi)+0.05*Math.abs(L-(rows[a].i+0.5));if(c2<dp[a+1][b+1]){dp[a+1][b+1]=c2;pick[a+1][b+1]=1;}}}
-  var asg=new Array(R),x=R,y=T;while(x>0||y>0){var pk=pick[x][y];if(x>0&&y>0&&pk===1){asg[x-1]=tr[y-1];x--;y--;}else if(x>0&&pk===0){asg[x-1]=null;x--;}else if(y>0&&pk===2)y--;else break;}
-  var firstLot=-1;rows.forEach(function(r,k){if(firstLot<0&&r.lot)firstLot=k;});
-  var res=[];rows.forEach(function(r,k){var t=asg[k];if(!r.lot&&!t&&(firstLot<0||k<firstLot))return;
-    res.push({name:r.name,qty:t?t.q:null,unit_cost:t?t.p:null,line_total:t?t.t:null,expiry:r.exp,lot:r.lot||null,match_id:null,confidence:(t&&t.strict&&r.lot&&r.exp)?'high':'low'});});
+  var allRows=rows.filter(function(r){return r.name.length>=3;}),tr=ocrTriples(toks);
+  if(window.__SAY_TEST)window.__sayDbg={toks:toks,tr:tr,rows:allRows.map(function(r){return {i:r.i,name:r.name,lot:r.lot,exp:r.exp};}),start:start};
+  var build=function(rows,fb){var R=rows.length,T=tr.length,INF=1e9,dp=[],pick=[],a,b;
+    for(a=0;a<=R;a++){dp[a]=[];pick[a]=[];for(b=0;b<=T;b++){dp[a][b]=INF;pick[a][b]=0;}}dp[0][0]=0;
+    for(a=0;a<=R;a++)for(b=0;b<=T;b++){var cur=dp[a][b];if(cur>=INF)continue;
+      if(a<R&&cur+4<dp[a+1][b]){dp[a+1][b]=cur+4;pick[a+1][b]=0;}
+      if(b<T&&cur<dp[a][b+1]){dp[a][b+1]=cur;pick[a][b+1]=2;}
+      if(a<R&&b<T){var lo=rows[a].i-1.5,hi=(a+1<R?rows[a+1].i:rows[a].i+4)-0.5,L=tr[b].line,c2=cur+Math.max(0,lo-L,L-hi)+0.05*Math.abs(L-(rows[a].i+0.5));if(c2<dp[a+1][b+1]){dp[a+1][b+1]=c2;pick[a+1][b+1]=1;}}}
+    var asg=new Array(R),x=R,y=T;while(x>0||y>0){var pk=pick[x][y];if(x>0&&y>0&&pk===1){asg[x-1]=tr[y-1];x--;y--;}else if(x>0&&pk===0){asg[x-1]=null;x--;}else if(y>0&&pk===2)y--;else break;}
+    var firstLot=-1;rows.forEach(function(r,k){if(firstLot<0&&r.lot)firstLot=k;});
+    var out=[];rows.forEach(function(r,k){var t=asg[k];
+      if(fb){if(!t)return;}else if(!r.lot&&!t&&(firstLot<0||k<firstLot))return;
+      out.push({name:r.name,qty:t?t.q:null,unit_cost:t?t.p:null,line_total:t?t.t:null,expiry:r.exp,lot:r.lot||null,match_id:null,confidence:(!fb&&t&&t.strict&&r.lot&&r.exp)?'high':'low'});});
+    return out;};
+  var res=build(allRows.filter(function(r){return r.valid;}),false);
+  if(!res.length)res=build(allRows,true);
   return {supplier:null,invoice_no:inv,total:null,lines:res};}
 
 /* ---- scan supplier invoice ---- */
@@ -1028,7 +1046,7 @@ function guessMed(name){var n=norm(name);if(!n)return null;var nt=n.split(' '),b
     if(sc>bs){bs=sc;best=m;}});});
   return bs>=0.6?best:null;}
 function openScan(){scan.urls.forEach(function(u){try{URL.revokeObjectURL(u);}catch(e){}});
-  scan={files:[],urls:[],stage:'pick',caps:null,err:'',ctl:null,rows:[],sup:'',supName:'',inv:'',paid:'',readTotal:null,engine:'',local:false};
+  scan={files:[],urls:[],stage:'pick',caps:null,err:'',ctl:null,rows:[],sup:'',supName:'',inv:'',paid:'',readTotal:null,engine:'',local:false,ocrText:''};
   openModal('تصوير فاتورة المورد','<div id="scanBody"></div>');scanRender();
   getSample().then(function(f){if(!f)return ocrAvail().then(function(ok){scan.engine='local';scan.caps=ok?{maxCount:6,mediaTypes:['image/jpeg','image/png','image/webp']}:false;scanRender();});
     scan.engine='claude';return f.limits().then(function(c){scan.caps=c&&c.images?c.images:false;scanRender();},function(){scan.caps=false;scanRender();});});}
@@ -1044,6 +1062,7 @@ function scanHTML(){var sc=scan;
   if(busy)return thumbs+'<div class="rc" style="justify-items:center;text-align:center;padding:12px 0"><div class="spin"></div><b>جارٍ قراءة الفاتورة…</b><span class="mute" style="font-size:13px" id="ocrMsg">'+(sc.engine==='local'?'تتم القراءة على جهازك بدون إنترنت، وقد تستغرق نصف دقيقة لكل صورة.':'قد يستغرق حتى دقيقة، ويلزم اتصال بالإنترنت.')+'</span></div><div class="fx"><button class="btn" data-act="scan-stop">إيقاف</button></div>';
   return '<p class="mute" style="margin:0 0 6px">ضع الفاتورة مسطّحة تحت إضاءة جيدة وقرّب الكاميرا حتى تظهر الأسطر كبيرة. إن كانت الفاتورة طويلة أو من أكثر من صفحة فصوّرها على أجزاء (نحو 8 أسطر في كل صورة) وأضف كل جزء. لا يضرّ أن تكون الصورة جانبية.</p>'+thumbs
   +(sc.err?'<div class="note" style="margin:8px 0">'+esc(sc.err)+'</div>':'')
+  +(sc.ocrText!==''&&sc.engine==='local'?'<details class="note" style="margin:8px 0"><summary>ما الذي قرأه المحرك؟ ('+sc.ocrText.length+' حرفاً)</summary><pre dir="ltr" style="white-space:pre-wrap;max-height:180px;overflow:auto;font-size:11px;margin:8px 0">'+esc(sc.ocrText.slice(0,3000))+'</pre><button class="btn" data-act="copy-ocr">'+ic('copy',18)+' نسخ النص</button></details>':'')
   +(sc.files.length<max?'<div class="fx" style="flex-wrap:wrap"><label class="btn primary" style="cursor:pointer"><input class="scan-in vh" type="file" accept="image/*" capture="environment">'+ic('camera',20)+' التقاط صورة</label><label class="btn" style="cursor:pointer"><input class="scan-in vh" type="file" accept="'+(sc.caps.mediaTypes||['image/*']).join(',')+'" multiple>من المعرض</label></div>':'')
   +(sc.files.length?'<div class="fx" style="margin-top:12px"><button class="btn accent lg" data-act="scan-read">'+ic('check',22)+' اقرأ الفاتورة ('+sc.files.length+')</button></div>':'')
   +'<p class="mute" style="margin:14px 0 0;font-size:13px">ستراجع كل سطر قبل الحفظ، ولا يتغير المخزون قبل أن تؤكد.</p>';}
@@ -1083,13 +1102,13 @@ function scanRead(){var files=scan.files.slice();if(!files.length)return;
     +'- Skip totals, taxes, discounts, headers and any line that is not a product.\n\nPharmacy list (id | arabic name | commercial name):\n'+list;
     return Promise.resolve().then(function(){return f.json(prompt,{images:files,signal:scan.ctl.signal,cache:false});}).then(scanDone).catch(function(e){scan.ctl=null;scan.stage='pick';scan.err=scanErr(e);scanRender();});});}
 function scanReadLocal(files){scan.stage='busy';scan.err='';var ctl=scan.ctl=new AbortController();scanRender();
-  var out={supplier:null,invoice_no:null,total:null,lines:[]},i=0,msg=function(t){var e=$('#ocrMsg');if(e)e.textContent=t;};
+  var out={supplier:null,invoice_no:null,total:null,lines:[]},texts=[],i=0,msg=function(t){var e=$('#ocrMsg');if(e)e.textContent=t;};
   ctl.signal.addEventListener('abort',function(){scan.ctl=null;scan.stage='pick';scanRender();});
   OCR.onp=function(p){msg('الصورة '+(i+1)+' من '+files.length+' · '+Math.round(p*100)+'%');};
   var step=function(){if(ctl.signal.aborted)return Promise.reject({code:'cancelled'});if(i>=files.length)return Promise.resolve();
     msg('الصورة '+(i+1)+' من '+files.length+'…');
-    return ocrFile(files[i]).then(function(r){var pr=parseInvoiceText(r.text);out.lines=out.lines.concat(pr.lines);if(!out.invoice_no)out.invoice_no=pr.invoice_no;i++;return step();});};
-  return step().then(function(){OCR.onp=null;if(ctl.signal.aborted)return;scan.local=true;scanDone(out);})
+    return ocrFile(files[i]).then(function(r){texts.push(r.text);var pr=parseInvoiceText(r.text);out.lines=out.lines.concat(pr.lines);if(!out.invoice_no)out.invoice_no=pr.invoice_no;i++;return step();});};
+  return step().then(function(){OCR.onp=null;if(ctl.signal.aborted)return;scan.local=true;scan.ocrText=out.lines.length?'':texts.join('\n------\n');scanDone(out);})
    .catch(function(e){OCR.onp=null;if(ctl.signal.aborted)return;scan.ctl=null;scan.stage='pick';scan.err=scanErr(e);scanRender();});}
 function scanDone(res){scan.ctl=null;
   var lines=res&&Array.isArray(res.lines)?res.lines:[];
@@ -1211,6 +1230,7 @@ var acts={
  'print-sale':function(t){var i=invById(t.dataset.id);if(i)doPrint(t.dataset.k==='rc'?saleRcHTML(i):saleDocHTML(i),t.dataset.k==='rc'?'rc':'a4',receiptText(i));},
  'print-rcv':function(t){var g=rcvByKey(t.dataset.key);if(g)doPrint(rcvDocHTML(g),'a4',rcvText(g));},
  'copy-last':function(){copyText(lastPrintText);},
+ 'copy-ocr':function(){copyText(scan.ocrText);},
  'copy-rcv':function(t){var g=rcvByKey(t.dataset.key);if(g)copyText(rcvText(g));},
  'rcv-open':function(t){showRcv(t.dataset.key);},
  'rcv-list':openRcvList,
