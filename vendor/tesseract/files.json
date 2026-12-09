@@ -1,0 +1,17 @@
+[
+  "core/tesseract-core-lstm.js",
+  "core/tesseract-core-lstm.wasm",
+  "core/tesseract-core-lstm.wasm.js",
+  "core/tesseract-core-simd-lstm.js",
+  "core/tesseract-core-simd-lstm.wasm",
+  "core/tesseract-core-simd-lstm.wasm.js",
+  "core/tesseract-core-simd.js",
+  "core/tesseract-core-simd.wasm",
+  "core/tesseract-core-simd.wasm.js",
+  "core/tesseract-core.js",
+  "core/tesseract-core.wasm",
+  "core/tesseract-core.wasm.js",
+  "lang/fra.traineddata",
+  "tesseract.min.js",
+  "worker.min.js"
+]
