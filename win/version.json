@@ -1,14 +1,14 @@
 {
- "ver": "1.1.0",
- "n": 2,
- "notes": "قراءة فاتورة موريميديس (الجدول) بدقة أكبر، وإضافة زر تحديث البرنامج.",
- "notesFr": "Lecture plus fiable des factures MAURIMEDIS (tableau) et ajout du bouton de mise à jour.",
+ "ver": "1.1.1",
+ "n": 3,
+ "notes": "يقرأ اسم المورد من الفاتورة تلقائياً. فاتورة الاستلام تُطبع بنفس شكل ورقة المورد (الجدول والمجاميع).",
+ "notesFr": "Le fournisseur est lu automatiquement sur la facture. La facture de réception s'imprime comme la facture papier du fournisseur.",
  "files": [
   {
    "p": "index.html",
    "u": "index.html",
-   "h": "497268f088f3699bf937a2e8c30f41c1c420e5d435d1911d81d5bcde71b4601d",
-   "s": 371310
+   "h": "a1eb1fc39aae1b21d5379174bb26da0b0e158ab07bdcf286b43f38ec39204ae9",
+   "s": 374900
   },
   {
    "p": "server.js",
