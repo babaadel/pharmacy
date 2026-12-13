@@ -349,6 +349,13 @@ async function api(req, res, u) {
       return;
     } catch (e) { return send(res, 200, { ok: false, error: String(e.message || e) }); }
   }
+  if (p === '/api/quit' && m === 'POST') {
+    // custom header => a web page on another site cannot trigger this (it would need a CORS preflight)
+    if (req.headers['x-sayidaliyati'] !== '1') return send(res, 403, { ok: false, error: 'forbidden' });
+    send(res, 200, { ok: true });
+    setTimeout(() => process.exit(0), 400);
+    return;
+  }
   if (p === '/api/net') return send(res, 200, { ok: true, port: PORT, addrs: lanAddrs() });
 
   if (p === '/api/phone/session' && m === 'POST') {
