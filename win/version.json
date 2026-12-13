@@ -1,14 +1,14 @@
 {
- "ver": "1.1.1",
- "n": 3,
- "notes": "يقرأ اسم المورد من الفاتورة تلقائياً. فاتورة الاستلام تُطبع بنفس شكل ورقة المورد (الجدول والمجاميع).",
- "notesFr": "Le fournisseur est lu automatiquement sur la facture. La facture de réception s'imprime comme la facture papier du fournisseur.",
+ "ver": "1.2.0",
+ "n": 4,
+ "notes": "صفحة الكيص أبسط: ابحث عن الدواء فتظهر نافذة صغيرة للكمية والدفع (نقداً / محفظة / آجل)، وتحتها تفاصيل مبيعات اليوم والمجموع. دعم المستلزمات غير الأدوية بلا تاريخ انتهاء. «المشتريات» صارت «الشركات الموردة». زر «إلغاء البيع».",
+ "notesFr": "Caisse simplifiée : cherchez le médicament, une petite fenêtre permet de saisir la quantité et le paiement (espèces / portefeuille / crédit), avec le détail des ventes du jour et le total en dessous. Articles non médicamenteux sans péremption. « Achats » devient « Fournisseurs ». Bouton « Annuler la vente ».",
  "files": [
   {
    "p": "index.html",
    "u": "index.html",
-   "h": "a1eb1fc39aae1b21d5379174bb26da0b0e158ab07bdcf286b43f38ec39204ae9",
-   "s": 374900
+   "h": "afff309099fe7f4fd6b68fe0f4190a0a21704ae04d15f8006f9eabea9efce4e1",
+   "s": 378237
   },
   {
    "p": "server.js",
