@@ -1,0 +1,80 @@
+{
+ "ver": "1.1.0",
+ "n": 2,
+ "notes": "قراءة فاتورة موريميديس (الجدول) بدقة أكبر، وإضافة زر تحديث البرنامج.",
+ "notesFr": "Lecture plus fiable des factures MAURIMEDIS (tableau) et ajout du bouton de mise à jour.",
+ "files": [
+  {
+   "p": "index.html",
+   "u": "index.html",
+   "h": "497268f088f3699bf937a2e8c30f41c1c420e5d435d1911d81d5bcde71b4601d",
+   "s": 371310
+  },
+  {
+   "p": "server.js",
+   "u": "server.js",
+   "h": "7300158ec3dc761cf66743bc6f7840d98c6eae09b365ec27cfa3f9fe645ac22d",
+   "s": 32393
+  },
+  {
+   "p": "icon-192.png",
+   "u": "../icon-192.png",
+   "h": "074bc932bdd7cca1ac72c8894e5727c4d08c106c11196d53e0914406f7a150d9",
+   "s": 34400
+  },
+  {
+   "p": "icon-512.png",
+   "u": "../icon-512.png",
+   "h": "4e7fc6d873cd89b83dd5e170782ee99a17e7f7b4ec9b5330397006e0908cc025",
+   "s": 180022
+  },
+  {
+   "p": "vendor/tesseract/files.json",
+   "u": "../vendor/tesseract/files.json",
+   "h": "eb7f1c60dc9cfd9e658905c4984abd9c315f81639437f45afa31b7f10afa8469",
+   "s": 113
+  },
+  {
+   "p": "vendor/tesseract/tesseract-js-core-package.json",
+   "u": "../vendor/tesseract/tesseract-js-core-package.json",
+   "h": "bb890458ac636043d6c6b1997618ad5b290a219bcec20547b5504bb280513202",
+   "s": 1576
+  },
+  {
+   "p": "vendor/tesseract/tesseract-js-package.json",
+   "u": "../vendor/tesseract/tesseract-js-package.json",
+   "h": "39d9a10e0dc7b61c42964c57bf6b1014102cefe1afe0a0e93625528731455e2f",
+   "s": 3229
+  },
+  {
+   "p": "vendor/tesseract/tesseract.min.js",
+   "u": "../vendor/tesseract/tesseract.min.js",
+   "h": "a8e29918d098b2b06e1012bdaeffb4aec0445c5d5654709023e0bd1f442a80e8",
+   "s": 66695
+  },
+  {
+   "p": "vendor/tesseract/worker.min.js",
+   "u": "../vendor/tesseract/worker.min.js",
+   "h": "aca1229639fc9907d86f96e825955a2b7c5716d17f3bc3acd71f9c7ab66181fc",
+   "s": 123724
+  },
+  {
+   "p": "vendor/tesseract/lang/fra.traineddata",
+   "u": "../vendor/tesseract/lang/fra.traineddata",
+   "h": "ced037562e8c80c13122dece28dd477d399af80911a28791a66a63ac1e3445ca",
+   "s": 1130365
+  },
+  {
+   "p": "vendor/tesseract/core/tesseract-core-lstm.wasm.js",
+   "u": "../vendor/tesseract/core/tesseract-core-lstm.wasm.js",
+   "h": "8f04aa0cc81e7bde33f80e92fa01a7a665f0b4884d098acf5de9c7104a11dfaa",
+   "s": 3938277
+  },
+  {
+   "p": "vendor/tesseract/core/tesseract-core-simd-lstm.wasm.js",
+   "u": "../vendor/tesseract/core/tesseract-core-simd-lstm.wasm.js",
+   "h": "ce20eda9533cbed1e6c2b4276fbae1e0adc61b6754b5513084be601787b457cf",
+   "s": 3938657
+  }
+ ]
+}
