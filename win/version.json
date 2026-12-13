@@ -1,14 +1,14 @@
 {
- "ver": "1.2.0",
- "n": 4,
- "notes": "صفحة الكيص أبسط: ابحث عن الدواء فتظهر نافذة صغيرة للكمية والدفع (نقداً / محفظة / آجل)، وتحتها تفاصيل مبيعات اليوم والمجموع. دعم المستلزمات غير الأدوية بلا تاريخ انتهاء. «المشتريات» صارت «الشركات الموردة». زر «إلغاء البيع».",
- "notesFr": "Caisse simplifiée : cherchez le médicament, une petite fenêtre permet de saisir la quantité et le paiement (espèces / portefeuille / crédit), avec le détail des ventes du jour et le total en dessous. Articles non médicamenteux sans péremption. « Achats » devient « Fournisseurs ». Bouton « Annuler la vente ».",
+ "ver": "1.3.0",
+ "n": 5,
+ "notes": "المخزون صار قائمة عمودية: الاسم، الكمية، سعر الشراء، وسعر البيع قابل للتعديل مباشرة. صفحة «الشركات الموردة» تعرض الشركات ومعلوماتها (الهاتف، العنوان، ملاحظات، المستحق) مع إضافة وتعديل وحذف.",
+ "notesFr": "Le stock est maintenant une liste verticale : nom, quantité, prix d'achat et prix de vente modifiable directement. La page « Fournisseurs » affiche les entreprises et leurs informations (téléphone, adresse, notes, solde dû) avec ajout, modification et suppression.",
  "files": [
   {
    "p": "index.html",
    "u": "index.html",
-   "h": "afff309099fe7f4fd6b68fe0f4190a0a21704ae04d15f8006f9eabea9efce4e1",
-   "s": 378237
+   "h": "530ee441774720ebbb9cf9c5cb70503e7e9b6fa92e0f7f999a45ce9033bfe3ef",
+   "s": 389073
   },
   {
    "p": "server.js",
