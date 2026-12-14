@@ -303,6 +303,22 @@ async function updApply() {
   } finally { UPD.busy = false; }
 }
 
+/* ---------- نسخة احتياطية على فلاشة ---------- */
+const USB_DIR = 'Saydaliyati-backup', USB_NAME = /^backup-[\w-]+\.json$/;
+function usbRoots() {
+  // for tests only: PHARM_USB_TEST="/some/dir|/other/dir" acts as removable disks T1, T2
+  if (process.env.PHARM_USB_TEST) return process.env.PHARM_USB_TEST.split('|').filter(Boolean).map((p, i) => ({ id: 'T' + (i + 1), path: p }));
+  if (process.platform !== 'win32') return [];
+  const sys = String(process.env.SystemDrive || 'C:').slice(0, 1).toUpperCase(), out = [];
+  for (let c = 67; c <= 90; c++) {   // C..Z, the system drive is skipped
+    const L = String.fromCharCode(c);
+    if (L === sys) continue;
+    try { if (fs.existsSync(L + ':\\')) out.push({ id: L, path: L + ':\\' }); } catch (e) {}
+  }
+  return out;
+}
+function usbRoot(id) { id = String(id || ''); return usbRoots().find(r => r.id === id) || null; }
+
 /* ---------- المسارات ---------- */
 async function api(req, res, u) {
   const p = u.pathname, m = req.method, local = isLocal(req);
@@ -348,6 +364,42 @@ async function api(req, res, u) {
       if (r.restart) setTimeout(() => process.exit(75), 700);
       return;
     } catch (e) { return send(res, 200, { ok: false, error: String(e.message || e) }); }
+  }
+  /* --- نسخة احتياطية على فلاشة أو قرص آخر (كل المسارات محلية فقط) --- */
+  if (p === '/api/usb/drives' && m === 'GET') return send(res, 200, { ok: true, drives: usbRoots().map(r => ({ id: r.id })) });
+  if (p === '/api/usb/backup' && m === 'POST') {
+    if (req.headers['x-sayidaliyati'] !== '1') return send(res, 403, { ok: false, error: 'forbidden' });
+    const body = await readBody(req, 120 * 1024 * 1024);
+    let j; try { j = JSON.parse(body.toString('utf8')); } catch (e) { return send(res, 400, { ok: false, error: 'json' }); }
+    const r = usbRoot(j && j.drive);
+    if (!r) return send(res, 200, { ok: false, error: 'drive not found' });
+    if (!j.data || typeof j.data !== 'object' || !Array.isArray(j.data.meds)) return send(res, 400, { ok: false, error: 'shape' });
+    try {
+      const dir = path.join(r.path, USB_DIR), d = new Date(), z = n => String(n).padStart(2, '0');
+      fs.mkdirSync(dir, { recursive: true });
+      const name = `backup-${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}${z(d.getSeconds())}.json`, f = path.join(dir, name), txt = JSON.stringify(j.data);
+      fs.writeFileSync(f, txt);
+      if (fs.statSync(f).size !== Buffer.byteLength(txt)) throw new Error('write check failed');
+      try { fs.readdirSync(dir).filter(x => USB_NAME.test(x)).sort().slice(0, -30).forEach(x => fs.unlinkSync(path.join(dir, x))); } catch (e) {}
+      return send(res, 200, { ok: true, name, path: f, bytes: Buffer.byteLength(txt) });
+    } catch (e) { return send(res, 200, { ok: false, error: String(e.message || e).slice(0, 160) }); }
+  }
+  if (p === '/api/usb/list' && m === 'GET') {
+    const r = usbRoot(u.searchParams.get('drive'));
+    if (!r) return send(res, 200, { ok: false, files: [] });
+    let files = [];
+    try {
+      const dir = path.join(r.path, USB_DIR);
+      files = fs.readdirSync(dir).filter(x => USB_NAME.test(x)).map(x => { const st = fs.statSync(path.join(dir, x)); return { name: x, size: st.size, at: Math.floor(st.mtimeMs) }; }).sort((a, b) => b.at - a.at).slice(0, 50);
+    } catch (e) {}
+    return send(res, 200, { ok: true, files });
+  }
+  if (p === '/api/usb/read' && m === 'GET') {
+    const r = usbRoot(u.searchParams.get('drive')), name = String(u.searchParams.get('name') || '');
+    if (!r || !USB_NAME.test(name)) return send(res, 404, { ok: false, error: 'not_found' });
+    const f = path.join(r.path, USB_DIR, name);
+    if (!fs.existsSync(f)) return send(res, 404, { ok: false, error: 'not_found' });
+    return send(res, 200, fs.readFileSync(f), 'application/json; charset=utf-8');
   }
   if (p === '/api/quit' && m === 'POST') {
     // custom header => a web page on another site cannot trigger this (it would need a CORS preflight)
@@ -425,11 +477,11 @@ async function api(req, res, u) {
   if (p === '/api/backup/latest' && m === 'GET') {
     const f = path.join(DATA, 'backups', 'latest.json');
     if (!fs.existsSync(f)) return send(res, 404, { ok: false, error: 'none' });
-    return send(res, 200, fs.readFileSync(f), 'application/json; charset=utf-8', { 'X-Backup-At': String(fs.statSync(f).mtimeMs | 0) });
+    return send(res, 200, fs.readFileSync(f), 'application/json; charset=utf-8', { 'X-Backup-At': String(Math.floor(fs.statSync(f).mtimeMs)) });
   }
   if (p === '/api/backup/info') {
     const f = path.join(DATA, 'backups', 'latest.json');
-    return send(res, 200, { ok: true, exists: fs.existsSync(f), at: fs.existsSync(f) ? fs.statSync(f).mtimeMs | 0 : 0, dir: path.join(DATA, 'backups') });
+    return send(res, 200, { ok: true, exists: fs.existsSync(f), at: fs.existsSync(f) ? Math.floor(fs.statSync(f).mtimeMs) : 0, dir: path.join(DATA, 'backups') });
   }
   return send(res, 404, { ok: false, error: 'not_found' });
 }

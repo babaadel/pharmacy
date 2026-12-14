@@ -1,20 +1,20 @@
 {
- "ver": "1.4.0",
- "n": 6,
- "notes": "معالج الإعداد الأول (اسم الصيدلية، البيانات، الطباعة، النسخ الاحتياطي) يظهر عند أول تشغيل ويمكن فتحه من الإعدادات. زر «إيقاف البرنامج» في الإعدادات. التشغيل بلا نافذة سوداء يحتاج الحزمة الجديدة (Install.bat).",
- "notesFr": "Assistant de première configuration (nom de la pharmacie, données, impression, sauvegarde) au premier lancement, rouvrable depuis les réglages. Bouton « Arrêter le programme » dans les réglages. Le lancement sans fenêtre noire nécessite le nouveau paquet (Install.bat).",
+ "ver": "1.5.0",
+ "n": 7,
+ "notes": "ملخص اليوم (الإجمالي ونقدي ومحفظة) صار في أعلى صفحة الكيص. نسبة الربح عند الاستلام: خياران ربح 25٪ أو 15٪ (القاعدة: فوق 2000 أوقية 15٪ وما دونها 25٪) مع بقاء السعر قابلاً للتعديل. مصدر الدفع للموردين: الصندوق أو مال المالك أو حوالة أو عامل، والصندوق وحده يُخصم من «الباقي في الصندوق». نسخة احتياطية واسترجاع على فلاشة من الإعدادات. بعد التحديث يُعاد تشغيل البرنامج تلقائياً.",
+ "notesFr": "Le résumé du jour (total, espèces, portefeuille) est maintenant en haut de la page Caisse. Marge à la réception: deux choix, 25 % ou 15 % (règle: au-dessus de 2000 MRU 15 %, en dessous 25 %), le prix reste modifiable. Source du paiement aux fournisseurs: caisse, argent du propriétaire, virement ou employé; seule la caisse réduit le solde de la caisse. Sauvegarde et restauration sur clé USB depuis les réglages. Le programme redémarre automatiquement après la mise à jour.",
  "files": [
   {
    "p": "index.html",
    "u": "index.html",
-   "h": "c552a95f7135a2974c30d46cee11fb550464da2c5cd4c8ca5668cbf133e9a717",
-   "s": 412831
+   "h": "841c8e99c9197dc0424fbdcc0a09eab15c044d84651cdd5f52077eece261ca38",
+   "s": 425455
   },
   {
    "p": "server.js",
    "u": "server.js",
-   "h": "b99bbfc157087e1b19d83e44649e8915ab86b33873dc6d78def8050064bd8096",
-   "s": 32739
+   "h": "9beab0e8e6c4af76d7bd4b66d005e63a531458a8dfde8a58b932956fff2f4cf6",
+   "s": 36305
   },
   {
    "p": "icon-192.png",
