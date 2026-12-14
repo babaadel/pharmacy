@@ -1,14 +1,14 @@
 {
- "ver": "1.6.1",
- "n": 9,
- "notes": "في صفحة الكيص على الشاشات العريضة صار ملخص اليوم (المجموع ونقدي ومحفظة) على يسار قائمة المبيعات في المساحة الفارغة، ولقائمة الفواتير تمرير خاص بها. على الهاتف يبقى الملخص فوق القائمة.",
- "notesFr": "Page Caisse sur grand écran: le résumé du jour (total, espèces, portefeuille) est maintenant à gauche de la liste des ventes, et la liste des factures défile seule. Sur téléphone, le résumé reste au-dessus de la liste.",
+ "ver": "1.6.2",
+ "n": 10,
+ "notes": "زر جديد في أسفل صفحة الكيص «اقتراح طلبية نهاية الدوام»: يعرض الأصناف النافدة وتحت حد التنبيه (تستطيع إزالة بعضها)، ويرسل أسماءها عبر واتساب بدون كميات إلى رقم تحفظه أو تختار جهة الاتصال بنفسك، ويمكن نسخ القائمة أيضاً.",
+ "notesFr": "Nouveau bouton en bas de la page Caisse « Suggestion de commande en fin de journée »: il liste les articles en rupture ou sous le seuil d'alerte (vous pouvez en décocher), et envoie leurs noms par WhatsApp sans quantités, vers un numéro mémorisé ou le contact de votre choix; la liste peut aussi être copiée.",
  "files": [
   {
    "p": "index.html",
    "u": "index.html",
-   "h": "6f8c62885e2c71b5d935b177e5ff9d1e29254c8c505b6a1401020130ca553819",
-   "s": 432409
+   "h": "56eef3e2a31c2e7fb8320472dc23bd8679d7436f7f417a4ee5665d058489aaaf",
+   "s": 436592
   },
   {
    "p": "server.js",
