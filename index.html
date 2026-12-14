@@ -131,6 +131,8 @@ html[dir=ltr] body{letter-spacing:0}
 .sellx .veil{display:none;position:fixed;inset:0;z-index:65;background:rgba(4,18,19,.5)}.sellx .veil.on{display:block}
 .sellx .cbar{position:sticky;bottom:8px;z-index:5;display:flex;align-items:center;justify-content:space-between;width:100%;max-width:520px;margin:2px auto 0;padding:14px 18px;border:0;border-radius:16px;background:var(--accent);color:var(--accent-ink);font:600 16px var(--body);box-shadow:0 14px 28px -12px rgba(0,0,0,.45);cursor:pointer}
 .sellx .cbar b{font:700 19px var(--display)}.sellx .cbar[hidden]{display:none}
+#cashTot:empty{display:none}.sellx .slist{max-height:min(420px,calc(100dvh - 300px));min-height:150px;overflow:auto}
+@media(min-width:1180px){.sellx{max-width:1260px;grid-template-columns:minmax(0,1fr) minmax(320px,390px);align-items:start}.sellx .pfp,.sellx #cashSales{grid-column:1}.sellx #cashTot{grid-column:2;grid-row:1/span 2;position:sticky;top:12px}.sellx .cbar{grid-column:1/-1}.sellx .slist{max-height:max(230px,calc(100dvh - 480px))}}
 .csum .spd{cursor:pointer}.csum .spd:hover{border-color:var(--brand)}
 .sale .pay{font-weight:600;color:var(--brand)}
 .saletot{display:flex;align-items:baseline;gap:10px;margin-top:14px;padding-top:12px;border-top:2px solid var(--ink)}
@@ -919,11 +921,14 @@ function saleRow(i){var cu=i.cust?custById(i.cust):null,vd=i.status==='void',
   pay=i.method==='credit'?'آجل'+(cu?' · '+esc(cu.name):''):i.pm==='wallet'?'محفظة'+(i.wallet?' · '+esc(i.wallet):''):'نقداً',
   items=i.items.map(function(x){return esc(x.name)+' <span class="n mute">× '+x.q+'</span>';}).join('، ');
   return '<button class="inv sale'+(vd?' void':'')+'" data-act="inv-open" data-id="'+i.id+'"><span class="no">'+i.no+'</span><span><b>'+items+'</b><small>'+fmtTime(i.ts)+' · <span class="pay">'+pay+'</span>'+(i.ins?' · تأمين':'')+(vd?' · ملغاة':'')+'</small></span><span class="am">'+mh(i.total)+'</span></button>';}
-function cashSalesHTML(k,c){var isT=k===ymdOf(new Date()),inv=S.invoices.filter(function(i){return dkey(i.ts)===k;}).sort(function(a,b){return a.ts<b.ts?1:-1;});
-  return '<div class="ph"><h2>'+(isT?'مبيعات اليوم':'مبيعات ذلك اليوم')+'</h2><span class="chip">'+c.nAll+' فاتورة</span></div>'
-  +(inv.length?'<div class="saletot top"><span>'+(isT?'مجموع مبيعات اليوم':'مجموع مبيعات ذلك اليوم')+'</span><b class="n">'+fmt(c.sales)+'</b><small>أوقية</small></div>'+payMixHTML(c)
-    +(c.creditLeft?'<div class="lines" style="margin-top:6px">'+cashLn('منها آجل لم يُقبض',fmt(c.creditLeft),'sub')+'</div>':'')
-    +'<div class="slist">'+inv.map(saleRow).join('')+'</div>'
+function dayInv(k){return S.invoices.filter(function(i){return dkey(i.ts)===k;}).sort(function(a,b){return a.ts<b.ts?1:-1;});}
+function cashTotBody(k,c){var isT=k===ymdOf(new Date());
+  return '<div class="saletot top"><span>'+(isT?'مجموع مبيعات اليوم':'مجموع مبيعات ذلك اليوم')+'</span><b class="n">'+fmt(c.sales)+'</b><small>أوقية</small></div>'+payMixHTML(c)
+    +(c.creditLeft?'<div class="lines" style="margin-top:6px">'+cashLn('منها آجل لم يُقبض',fmt(c.creditLeft),'sub')+'</div>':'');}
+function cashTotHTML(k,c){return dayInv(k).length?'<div class="ph"><h2>مبيعات اليوم</h2></div>'+cashTotBody(k,c):'';}
+function cashSalesHTML(k,c){var isT=k===ymdOf(new Date()),inv=dayInv(k);
+  return '<div class="ph"><h2>'+(isT?'الفواتير':'مبيعات ذلك اليوم')+'</h2><span class="chip">'+c.nAll+' فاتورة</span></div>'
+  +(inv.length?(isT?'':cashTotBody(k,c))+'<div class="slist">'+inv.map(saleRow).join('')+'</div>'
     :empty('لا مبيعات بعد. ابحث عن الدواء وبِعه ليظهر هنا.'));}
 function cashSpendHTML(k,c){
   return '<div class="ph"><h2>ما صرفه البائع</h2>'+(c.exT?'<span class="chip warn">'+fmt(c.exT)+'</span>':'')+'</div>'+(c.ex.length?c.ex.map(cashMv).join(''):'<div class="empty" style="padding:12px 0">لم يُسجَّل صرف في هذا اليوم</div>')
@@ -940,7 +945,7 @@ function acctHTML(k,stack){var c=dayCash(k),rec=S.days[k]||{},pk=ymdOf(new Date(
    +'<div class="fx" style="margin-top:8px"><button class="btn sm" data-act="chg-new">'+ic('cash',16)+' حركة فكّة جديدة</button></div><p class="mute" style="margin:10px 0 0;font-size:13px">الفكّة تغيير شكل النقود فقط، فلا تدخل في المصروفات ولا تنقص الربح.</p></div>';
   return stack?'<div class="stackp" id="acctWrap">'+acct+cnt+chg+'</div>':'<div class="two">'+acct+cnt+'</div><div style="margin-top:16px">'+chg+'</div>';}
 function renderCashSide(){var k=ymdOf(new Date()),c=dayCash(k),a=$('#cashSum'),b=$('#cashSales'),t=$('#salesTab');
-  if(a)a.innerHTML=csumHTML(k,c);if(b)b.innerHTML=cashSalesHTML(k,c);if(t)t.textContent='مبيعات اليوم · '+c.nAll;}
+  var d=$('#cashTot');if(d)d.innerHTML=cashTotHTML(k,c);if(a)a.innerHTML=csumHTML(k,c);if(b)b.innerHTML=cashSalesHTML(k,c);if(t)t.textContent='مبيعات اليوم · '+c.nAll;}
 V.cash=function(){
   var today=ymdOf(new Date()),k=ui.cashDay||today,isT=k===today,c=dayCash(k);
   var label=(isT?'اليوم · ':'')+fmtDate(k+'T12:00:00');
@@ -956,6 +961,7 @@ V.cash=function(){
   +'<div class="sellx"><div class="pfp"><div class="srchby"><span>بحث بـ:</span><div class="seg"><button data-act="pos-sf" data-v="nm" class="'+(pos.sf==='dci'?'':'on')+'">الاسم التجاري</button><button data-act="pos-sf" data-v="dci" class="'+(pos.sf==='dci'?'on':'')+'">DCI</button></div></div>'
   +'<div class="searchbar">'+ic('search')+'<input class="in" id="posQ" placeholder="ابحث بالاسم التجاري أو DCI أو الباركود ثم Enter" autocomplete="off" value="'+esc(pos.q)+'"></div>'
   +'<div class="pl" id="posList">'+posListHTML()+'</div></div>'
+  +'<div class="panel" id="cashTot">'+cashTotHTML(k,c)+'</div>'
   +'<div class="panel" id="cashSales">'+cashSalesHTML(k,c)+'</div>'
   +'<aside class="cart'+(pos.open?' open':'')+'" id="cart">'+cartHTML()+'</aside>'
   +'<button class="cbar" id="cbar" data-act="cart-open"'+(pos.cart.length?'':' hidden')+'>'+cbarHTML()+'</button><div class="veil'+(pos.open?' on':'')+'" id="veil" data-act="cart-close"></div></div>';

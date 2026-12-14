@@ -1,14 +1,14 @@
 {
- "ver": "1.6.0",
- "n": 8,
- "notes": "تُحفظ الآن صورة فاتورة المورد الأصلية مع سند الاستلام، وفي السند زر «طباعة الصورة الأصلية» وزر «عرض الصورة» وزر «تدوير» لتصحيح اتجاه الصورة. تُحفظ الصور في المجلد data\\invoices وتُنسخ مع النسخة الاحتياطية على الفلاشة. بعد التحديث يُعاد تشغيل البرنامج تلقائياً.",
- "notesFr": "La photo originale de la facture du fournisseur est maintenant conservée avec le bon de réception: boutons « Imprimer la photo originale », « Voir la photo » et « Pivoter ». Les photos sont dans le dossier data\\invoices et sont copiées avec la sauvegarde sur clé USB. Le programme redémarre automatiquement après la mise à jour.",
+ "ver": "1.6.1",
+ "n": 9,
+ "notes": "في صفحة الكيص على الشاشات العريضة صار ملخص اليوم (المجموع ونقدي ومحفظة) على يسار قائمة المبيعات في المساحة الفارغة، ولقائمة الفواتير تمرير خاص بها. على الهاتف يبقى الملخص فوق القائمة.",
+ "notesFr": "Page Caisse sur grand écran: le résumé du jour (total, espèces, portefeuille) est maintenant à gauche de la liste des ventes, et la liste des factures défile seule. Sur téléphone, le résumé reste au-dessus de la liste.",
  "files": [
   {
    "p": "index.html",
    "u": "index.html",
-   "h": "6f6de33476bece77e64aae81ad73c50612aec576bf4c7424399ea0b6ef2fe9e5",
-   "s": 431596
+   "h": "6f8c62885e2c71b5d935b177e5ff9d1e29254c8c505b6a1401020130ca553819",
+   "s": 432409
   },
   {
    "p": "server.js",
