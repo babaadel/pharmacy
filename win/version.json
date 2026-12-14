@@ -1,14 +1,14 @@
 {
- "ver": "1.7.0",
- "n": 11,
- "notes": "ميزتان جديدتان. الأولى المرتجعات: افتح أي فاتورة واضغط «إرجاع أصناف»، اختر الكميات (إرجاع جزئي أو كامل)، وسيعود الدواء إلى المخزون ويُخصم المبلغ من مبيعات اليوم والصندوق ويُحسب في الأرباح، مع معالجة الدين والتأمين وطباعة وصل المرتجع، ويمكن إلغاء المرتجع إن أخطأت. الثانية جرد المخزون: من صفحة المخزون اضغط «جرد المخزون»، اكتب الكمية الفعلية لكل صنف (ويمكنك التوقف وإكمال الجرد لاحقاً)، ثم راجع الفروقات وقيمتها واعتمدها ليتطابق المخزون مع الواقع، ويُحفظ محضر الجرد في سجل ويمكن طباعته.",
- "notesFr": "Deux nouveautés. Retours: ouvrez une facture et appuyez sur « Retour d'articles », choisissez les quantités (retour partiel ou total); le médicament revient en stock, le montant est déduit des ventes du jour, de la caisse et des bénéfices, avec gestion de la dette et de l'assurance et impression du ticket de retour; un retour peut être annulé en cas d'erreur. Inventaire du stock: depuis la page Stock, appuyez sur « Inventaire du stock », saisissez la quantité réelle de chaque article (vous pouvez vous arrêter et reprendre plus tard), vérifiez les écarts et leur valeur puis validez pour aligner le stock sur la réalité; le procès-verbal est conservé dans un historique et peut être imprimé.",
+ "ver": "1.7.1",
+ "n": 12,
+ "notes": "حذف العروض (Devis) من البرنامج. وفي قوائم المبيعات صار المرتجع لا يظهر كسطر منفصل، وتعرض الفاتورة الأصلية الكمية والمبلغ الصافيين بعد خصم المرتجع، وإن أُرجعت بالكامل تظهر باهتة بعبارة «مرتجعة بالكامل». ويبقى المرتجع داخل تفاصيل الفاتورة، وعند الضغط على سطر «مرتجعات محسومة من المبيعات» في الكيص تفتح قائمة المرتجعات.",
+ "notesFr": "Suppression des devis. Dans les listes de ventes, un retour n'apparaît plus comme une ligne séparée: la facture d'origine affiche la quantité et le montant nets après retour, et si elle est entièrement retournée elle apparaît estompée avec la mention « entièrement retournée ». Le retour reste visible dans le détail de la facture, et un clic sur la ligne « Retours déduits des ventes » de la caisse ouvre la liste des retours.",
  "files": [
   {
    "p": "index.html",
    "u": "index.html",
-   "h": "9568b6cc3e81d1ab07d19f337ff62b1042d89e42d47bd464b2c5e7cbdd9efe5b",
-   "s": 471479
+   "h": "b4dabf8008f8bf850fa928aae4ca5298e356787a628555c8939f6957ed855b33",
+   "s": 465449
   },
   {
    "p": "server.js",
