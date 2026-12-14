@@ -1,20 +1,20 @@
 {
- "ver": "1.5.0",
- "n": 7,
- "notes": "ملخص اليوم (الإجمالي ونقدي ومحفظة) صار في أعلى صفحة الكيص. نسبة الربح عند الاستلام: خياران ربح 25٪ أو 15٪ (القاعدة: فوق 2000 أوقية 15٪ وما دونها 25٪) مع بقاء السعر قابلاً للتعديل. مصدر الدفع للموردين: الصندوق أو مال المالك أو حوالة أو عامل، والصندوق وحده يُخصم من «الباقي في الصندوق». نسخة احتياطية واسترجاع على فلاشة من الإعدادات. بعد التحديث يُعاد تشغيل البرنامج تلقائياً.",
- "notesFr": "Le résumé du jour (total, espèces, portefeuille) est maintenant en haut de la page Caisse. Marge à la réception: deux choix, 25 % ou 15 % (règle: au-dessus de 2000 MRU 15 %, en dessous 25 %), le prix reste modifiable. Source du paiement aux fournisseurs: caisse, argent du propriétaire, virement ou employé; seule la caisse réduit le solde de la caisse. Sauvegarde et restauration sur clé USB depuis les réglages. Le programme redémarre automatiquement après la mise à jour.",
+ "ver": "1.6.0",
+ "n": 8,
+ "notes": "تُحفظ الآن صورة فاتورة المورد الأصلية مع سند الاستلام، وفي السند زر «طباعة الصورة الأصلية» وزر «عرض الصورة» وزر «تدوير» لتصحيح اتجاه الصورة. تُحفظ الصور في المجلد data\\invoices وتُنسخ مع النسخة الاحتياطية على الفلاشة. بعد التحديث يُعاد تشغيل البرنامج تلقائياً.",
+ "notesFr": "La photo originale de la facture du fournisseur est maintenant conservée avec le bon de réception: boutons « Imprimer la photo originale », « Voir la photo » et « Pivoter ». Les photos sont dans le dossier data\\invoices et sont copiées avec la sauvegarde sur clé USB. Le programme redémarre automatiquement après la mise à jour.",
  "files": [
   {
    "p": "index.html",
    "u": "index.html",
-   "h": "841c8e99c9197dc0424fbdcc0a09eab15c044d84651cdd5f52077eece261ca38",
-   "s": 425455
+   "h": "6f6de33476bece77e64aae81ad73c50612aec576bf4c7424399ea0b6ef2fe9e5",
+   "s": 431596
   },
   {
    "p": "server.js",
    "u": "server.js",
-   "h": "9beab0e8e6c4af76d7bd4b66d005e63a531458a8dfde8a58b932956fff2f4cf6",
-   "s": 36305
+   "h": "ad0bcb4c04e72546c28fc6e04906669f0b352875779c20320935f30428a45418",
+   "s": 38940
   },
   {
    "p": "icon-192.png",

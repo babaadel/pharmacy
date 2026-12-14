@@ -24,7 +24,7 @@ const MIME = {
   '.txt': 'text/plain; charset=utf-8', '.ico': 'image/x-icon', '.traineddata': 'application/octet-stream'
 };
 
-['', 'backups', 'inbox'].forEach(d => { try { fs.mkdirSync(path.join(DATA, d), { recursive: true }); } catch (e) {} });
+['', 'backups', 'inbox', 'invoices'].forEach(d => { try { fs.mkdirSync(path.join(DATA, d), { recursive: true }); } catch (e) {} });
 
 /* ---------- أدوات ---------- */
 const LOCAL_ADDR = new Set(['127.0.0.1', '::1', '::ffff:127.0.0.1']);
@@ -317,6 +317,7 @@ function usbRoots() {
   }
   return out;
 }
+const INV_IMG = /^inv-\d+-[0-9a-f]{6}\.jpg$/;
 function usbRoot(id) { id = String(id || ''); return usbRoots().find(r => r.id === id) || null; }
 
 /* ---------- المسارات ---------- */
@@ -400,6 +401,46 @@ async function api(req, res, u) {
     const f = path.join(r.path, USB_DIR, name);
     if (!fs.existsSync(f)) return send(res, 404, { ok: false, error: 'not_found' });
     return send(res, 200, fs.readFileSync(f), 'application/json; charset=utf-8');
+  }
+  /* --- صور فواتير الموردين (تُحفظ في data\invoices) --- */
+  if (p === '/api/invoice-img' && m === 'POST') {
+    if (req.headers['x-sayidaliyati'] !== '1') return send(res, 403, { ok: false, error: 'forbidden' });
+    let body;
+    try { body = await readBody(req, 8 * 1024 * 1024); } catch (e) { return send(res, 413, { ok: false, error: 'too_big' }); }
+    if (body.length < 1000 || !(body[0] === 0xFF && body[1] === 0xD8 && body[2] === 0xFF)) return send(res, 400, { ok: false, error: 'not_jpeg' });
+    const name = 'inv-' + Date.now() + '-' + crypto.randomBytes(3).toString('hex') + '.jpg';
+    try {
+      fs.mkdirSync(path.join(DATA, 'invoices'), { recursive: true });
+      const f = path.join(DATA, 'invoices', name);
+      fs.writeFileSync(f, body);
+      if (fs.statSync(f).size !== body.length) throw new Error('write check failed');
+    } catch (e) { return send(res, 200, { ok: false, error: 'write_failed' }); }
+    return send(res, 200, { ok: true, name });
+  }
+  if (p === '/api/invoice-img' && m === 'GET') {
+    const name = String(u.searchParams.get('name') || '');
+    if (!INV_IMG.test(name)) return send(res, 404, { ok: false, error: 'not_found' });
+    const f = path.join(DATA, 'invoices', name);
+    if (!fs.existsSync(f)) return send(res, 404, { ok: false, error: 'not_found' });
+    return send(res, 200, fs.readFileSync(f), 'image/jpeg', { 'Cache-Control': 'private, max-age=31536000' });
+  }
+  if (p === '/api/usb/imgs' && m === 'POST') {
+    // نسخ صور الفواتير الناقصة من الفلاشة وإليها (dir=to: من الجهاز إلى الفلاشة، dir=from: من الفلاشة إلى الجهاز)
+    if (req.headers['x-sayidaliyati'] !== '1') return send(res, 403, { ok: false, error: 'forbidden' });
+    let j = {};
+    try { j = JSON.parse((await readBody(req, 4096)).toString() || '{}'); } catch (e) {}
+    const r = usbRoot(j.drive);
+    if (!r || (j.dir !== 'to' && j.dir !== 'from')) return send(res, 200, { ok: false, copied: 0 });
+    const a = path.join(DATA, 'invoices'), b = path.join(r.path, USB_DIR, 'invoices'), src = j.dir === 'to' ? a : b, dst = j.dir === 'to' ? b : a;
+    let copied = 0, failed = 0;
+    try {
+      fs.mkdirSync(dst, { recursive: true });
+      fs.readdirSync(src).filter(x => INV_IMG.test(x)).forEach(x => {
+        const to = path.join(dst, x);
+        try { if (!fs.existsSync(to)) { fs.copyFileSync(path.join(src, x), to); copied++; } } catch (e) { failed++; }
+      });
+    } catch (e) {}
+    return send(res, 200, { ok: true, copied, failed });
   }
   if (p === '/api/quit' && m === 'POST') {
     // custom header => a web page on another site cannot trigger this (it would need a CORS preflight)
