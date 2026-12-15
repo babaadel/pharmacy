@@ -1,14 +1,14 @@
 {
- "ver": "1.7.2",
- "n": 13,
- "notes": "إضافة شعار صيدليتي إلى أيقونة نافذة البرنامج في شريط مهام ويندوز بدل الكرة الزرقاء.",
- "notesFr": "Ajout du logo de la pharmacie sur l'icône de la fenêtre dans la barre des tâches de Windows, à la place du globe bleu.",
+ "ver": "1.7.3",
+ "n": 14,
+ "notes": "إضافة زر «حذف التجريبي فقط» في الإعدادات: يحذف الأدوية والزبائن والموردين والفواتير التجريبية ويُبقي كل ما أدخلته أنت. وتختفي علامة «بيانات تجريبية» تلقائياً عندما لا يبقى أي شيء تجريبي في البرنامج.",
+ "notesFr": "Nouveau bouton « Supprimer la démo seulement » dans les réglages : il supprime médicaments, clients, fournisseurs et factures de démonstration et conserve tout ce que vous avez saisi. L'étiquette « Données de démonstration » disparaît d'elle-même quand il ne reste plus rien de la démo.",
  "files": [
   {
    "p": "index.html",
    "u": "index.html",
-   "h": "d27a51099d71feaf8c5d2e33fb626f53f54538c0d727616482b3987660cfb983",
-   "s": 465487
+   "h": "6630dab0854d4fb71fd2e617adc5d997e0d0259a995b6565b274a1f3097e9f35",
+   "s": 471778
   },
   {
    "p": "server.js",
