@@ -1,14 +1,14 @@
 {
- "ver": "1.7.4",
- "n": 15,
- "notes": "إصلاح علامة «بيانات تجريبية»: كانت تبقى ظاهرة دائماً حتى مع البيانات الحقيقية بسبب خطأ في التنسيق، فصارت تختفي فعلاً. وكذلك يختفي زر «قفل البرنامج» عند عدم وجود كلمة سر.",
- "notesFr": "Correction de l'étiquette « Données de démonstration » : elle restait toujours affichée, même avec des données réelles, à cause d'un défaut d'affichage ; elle disparaît maintenant vraiment. Le bouton « Verrouiller » disparaît aussi quand aucun mot de passe n'est défini.",
+ "ver": "1.7.5",
+ "n": 16,
+ "notes": "حذف المربع البرتقالي القديم («هذه نسخة تجريبية معروضة داخل صفحة مؤقتة…») من أسفل صفحة الإعدادات.",
+ "notesFr": "Suppression de l'ancien encadré orange (« Ceci est une version de démonstration… ») en bas de la page des réglages.",
  "files": [
   {
    "p": "index.html",
    "u": "index.html",
-   "h": "45f16904d400657d78d3019e1afc19b6705e43e78de5c461c0aefe53e747e1e0",
-   "s": 471836
+   "h": "d6d7067a2d6bf506d796939dc505b6b8483ea2db38aeff3cda2faca9da5831cb",
+   "s": 471531
   },
   {
    "p": "server.js",
