@@ -1,14 +1,14 @@
 {
- "ver": "1.7.1",
- "n": 12,
- "notes": "حذف العروض (Devis) من البرنامج. وفي قوائم المبيعات صار المرتجع لا يظهر كسطر منفصل، وتعرض الفاتورة الأصلية الكمية والمبلغ الصافيين بعد خصم المرتجع، وإن أُرجعت بالكامل تظهر باهتة بعبارة «مرتجعة بالكامل». ويبقى المرتجع داخل تفاصيل الفاتورة، وعند الضغط على سطر «مرتجعات محسومة من المبيعات» في الكيص تفتح قائمة المرتجعات.",
- "notesFr": "Suppression des devis. Dans les listes de ventes, un retour n'apparaît plus comme une ligne séparée: la facture d'origine affiche la quantité et le montant nets après retour, et si elle est entièrement retournée elle apparaît estompée avec la mention « entièrement retournée ». Le retour reste visible dans le détail de la facture, et un clic sur la ligne « Retours déduits des ventes » de la caisse ouvre la liste des retours.",
+ "ver": "1.7.2",
+ "n": 13,
+ "notes": "إضافة شعار صيدليتي إلى أيقونة نافذة البرنامج في شريط مهام ويندوز بدل الكرة الزرقاء.",
+ "notesFr": "Ajout du logo de la pharmacie sur l'icône de la fenêtre dans la barre des tâches de Windows, à la place du globe bleu.",
  "files": [
   {
    "p": "index.html",
    "u": "index.html",
-   "h": "b4dabf8008f8bf850fa928aae4ca5298e356787a628555c8939f6957ed855b33",
-   "s": 465449
+   "h": "d27a51099d71feaf8c5d2e33fb626f53f54538c0d727616482b3987660cfb983",
+   "s": 465487
   },
   {
    "p": "server.js",
