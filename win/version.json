@@ -1,14 +1,14 @@
 {
- "ver": "1.7.3",
- "n": 14,
- "notes": "إضافة زر «حذف التجريبي فقط» في الإعدادات: يحذف الأدوية والزبائن والموردين والفواتير التجريبية ويُبقي كل ما أدخلته أنت. وتختفي علامة «بيانات تجريبية» تلقائياً عندما لا يبقى أي شيء تجريبي في البرنامج.",
- "notesFr": "Nouveau bouton « Supprimer la démo seulement » dans les réglages : il supprime médicaments, clients, fournisseurs et factures de démonstration et conserve tout ce que vous avez saisi. L'étiquette « Données de démonstration » disparaît d'elle-même quand il ne reste plus rien de la démo.",
+ "ver": "1.7.4",
+ "n": 15,
+ "notes": "إصلاح علامة «بيانات تجريبية»: كانت تبقى ظاهرة دائماً حتى مع البيانات الحقيقية بسبب خطأ في التنسيق، فصارت تختفي فعلاً. وكذلك يختفي زر «قفل البرنامج» عند عدم وجود كلمة سر.",
+ "notesFr": "Correction de l'étiquette « Données de démonstration » : elle restait toujours affichée, même avec des données réelles, à cause d'un défaut d'affichage ; elle disparaît maintenant vraiment. Le bouton « Verrouiller » disparaît aussi quand aucun mot de passe n'est défini.",
  "files": [
   {
    "p": "index.html",
    "u": "index.html",
-   "h": "6630dab0854d4fb71fd2e617adc5d997e0d0259a995b6565b274a1f3097e9f35",
-   "s": 471778
+   "h": "45f16904d400657d78d3019e1afc19b6705e43e78de5c461c0aefe53e747e1e0",
+   "s": 471836
   },
   {
    "p": "server.js",
