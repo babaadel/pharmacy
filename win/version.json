@@ -1,14 +1,14 @@
 {
- "ver": "1.7.6",
- "n": 17,
- "notes": "إصلاح رقم الهاتف المقلوب في الفاتورة الكبيرة وكشوف الحساب، وإمكانية إضافة هاتفين اختياريين للصيدلية (من الإعدادات ومن معالج الإعداد الأول).",
- "notesFr": "Correction du numéro de téléphone inversé sur la grande facture et les relevés de compte, et possibilité d'ajouter deux numéros facultatifs de la pharmacie (Réglages et assistant de démarrage).",
+ "ver": "1.7.7",
+ "n": 18,
+ "notes": "تذكير بنسخ البيانات على الفلاشة: شريط يظهر عندما يتأخر آخر نسخ عن المدة المختارة (كل يوم افتراضياً)، ويعرض هل الفلاشة متصلة. يمكن تغيير المدة أو إيقاف التذكير من الإعدادات.",
+ "notesFr": "Rappel de copie sur clé USB : une barre apparaît quand la dernière copie est trop ancienne (chaque jour par défaut) et indique si la clé est branchée. La fréquence se règle, ou se désactive, dans les Réglages.",
  "files": [
   {
    "p": "index.html",
    "u": "index.html",
-   "h": "1b573049d79a15d34c6da33dec9945620638c58173829c7fcc569d3f2e669179",
-   "s": 473294
+   "h": "005831310b7dec7e2f83509b65e39a8b1919a210cdd247c569e5d46a83f97c80",
+   "s": 477638
   },
   {
    "p": "server.js",
