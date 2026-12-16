@@ -1,14 +1,14 @@
 {
- "ver": "1.7.5",
- "n": 16,
- "notes": "حذف المربع البرتقالي القديم («هذه نسخة تجريبية معروضة داخل صفحة مؤقتة…») من أسفل صفحة الإعدادات.",
- "notesFr": "Suppression de l'ancien encadré orange (« Ceci est une version de démonstration… ») en bas de la page des réglages.",
+ "ver": "1.7.6",
+ "n": 17,
+ "notes": "إصلاح رقم الهاتف المقلوب في الفاتورة الكبيرة وكشوف الحساب، وإمكانية إضافة هاتفين اختياريين للصيدلية (من الإعدادات ومن معالج الإعداد الأول).",
+ "notesFr": "Correction du numéro de téléphone inversé sur la grande facture et les relevés de compte, et possibilité d'ajouter deux numéros facultatifs de la pharmacie (Réglages et assistant de démarrage).",
  "files": [
   {
    "p": "index.html",
    "u": "index.html",
-   "h": "d6d7067a2d6bf506d796939dc505b6b8483ea2db38aeff3cda2faca9da5831cb",
-   "s": 471531
+   "h": "1b573049d79a15d34c6da33dec9945620638c58173829c7fcc569d3f2e669179",
+   "s": 473294
   },
   {
    "p": "server.js",
