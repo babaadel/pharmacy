@@ -2114,11 +2114,7 @@ function sugHTML(){if(!sug.rows.length)return empty('لا توجد أصناف ن
   +'<label class="f" style="margin:12px 0 0"><span>رقم واتساب (اختياري)</span><input class="in" id="sugPh" dir="ltr" inputmode="tel" placeholder="22 33 44 55" value="'+esc(S.settings.sugPhone||'')+'"></label>'
   +'<p class="mute" style="margin:6px 0 0;font-size:13px">إن تركته فارغاً تختار جهة الاتصال في واتساب.</p>'
   +'<div class="fx sticky-f"><button class="btn" data-act="sug-copy">'+ic('copy',18)+' نسخ</button><button class="btn primary" data-act="sug-send">إرسال عبر واتساب</button></div>';}
-function sugText(){var o=[],l=[];sug.rows.forEach(function(r){if(!r.on)return;var m=medById(r.id);if(!m)return;(r.out?o:l).push(nm(m));});
-  if(!o.length&&!l.length)return '';var L=['اقتراح طلبية',S.settings.name+' · '+fmtDate(new Date().toISOString()),'------------'],n=0;
-  if(o.length){L.push('نافد');o.forEach(function(x){L.push((++n)+'. '+x);});}
-  if(l.length){L.push('تحت حد التنبيه');l.forEach(function(x){L.push((++n)+'. '+x);});}
-  L.push('------------');return L.join('\n');}
+function sugText(){var L=[];sug.rows.forEach(function(r){if(!r.on)return;var m=medById(r.id);if(!m)return;L.push(nm(m));});return L.join('\n');}
 var ordById=function(id){return S.orders.filter(function(o){return o.id===id;})[0];};
 function ordSave(status){var rows=ord.rows.filter(function(r){return r.on&&r.q>0&&medById(r.id);}).map(function(r){return {id:r.id,name:nm(medById(r.id)),q:Math.round(r.q)};});
   if(!rows.length)return null;var o=ord.oid?ordById(ord.oid):null;
