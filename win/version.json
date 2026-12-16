@@ -1,14 +1,14 @@
 {
- "ver": "1.7.7",
- "n": 18,
- "notes": "تذكير بنسخ البيانات على الفلاشة: شريط يظهر عندما يتأخر آخر نسخ عن المدة المختارة (كل يوم افتراضياً)، ويعرض هل الفلاشة متصلة. يمكن تغيير المدة أو إيقاف التذكير من الإعدادات.",
- "notesFr": "Rappel de copie sur clé USB : une barre apparaît quand la dernière copie est trop ancienne (chaque jour par défaut) et indique si la clé est branchée. La fréquence se règle, ou se désactive, dans les Réglages.",
+ "ver": "1.7.8",
+ "n": 19,
+ "notes": "شطب الأدوية: صفحة جديدة تُخرج الدفعات المنتهية أو التالفة أو المفقودة من المخزون بكمية تحددها لكل دفعة، وتحفظ محضراً يمكن طباعته. تدخل قيمة المشطوب بسعر الشراء في صافي الربح بالتقارير والمحاسبة. تجدها من المخزون ← شطب الأدوية، أو من زر «شطب» بجانب كل دفعة.",
+ "notesFr": "Mise au rebut des médicaments : nouvelle page pour sortir du stock les lots périmés, abîmés ou perdus avec la quantité de votre choix, et conserver un procès-verbal imprimable. La valeur rebutée au prix d'achat est déduite du bénéfice net dans les rapports et la comptabilité. Accès : Stock puis Mise au rebut, ou bouton Rebuter à côté de chaque lot.",
  "files": [
   {
    "p": "index.html",
    "u": "index.html",
-   "h": "005831310b7dec7e2f83509b65e39a8b1919a210cdd247c569e5d46a83f97c80",
-   "s": 477638
+   "h": "ca298fbe90333158fa2c1866a9ad97028c8ab83bea172f94c87105f15cd3e52a",
+   "s": 497351
   },
   {
    "p": "server.js",
