@@ -1,14 +1,14 @@
 {
- "ver": "1.7.8",
- "n": 19,
- "notes": "شطب الأدوية: صفحة جديدة تُخرج الدفعات المنتهية أو التالفة أو المفقودة من المخزون بكمية تحددها لكل دفعة، وتحفظ محضراً يمكن طباعته. تدخل قيمة المشطوب بسعر الشراء في صافي الربح بالتقارير والمحاسبة. تجدها من المخزون ← شطب الأدوية، أو من زر «شطب» بجانب كل دفعة.",
- "notesFr": "Mise au rebut des médicaments : nouvelle page pour sortir du stock les lots périmés, abîmés ou perdus avec la quantité de votre choix, et conserver un procès-verbal imprimable. La valeur rebutée au prix d'achat est déduite du bénéfice net dans les rapports et la comptabilité. Accès : Stock puis Mise au rebut, ou bouton Rebuter à côté de chaque lot.",
+ "ver": "1.7.9",
+ "n": 20,
+ "notes": "سجل الأدوية الخاصة (أدوية الأعصاب): تضع علامة «خاص» على الدواء، وعند بيعه يطلب البرنامج تأكيد وجود الوصفة (واسم المريض والطبيب ورقم الوصفة اختيارياً) ثم يسجّل البيع في سجل قابل للبحث والطباعة. وإصلاح: اختيار التأمين دون تحديد شركة كان يُنقص المخزون دون إتمام البيع.",
+ "notesFr": "Registre des médicaments spéciaux (médicaments nerveux) : marquez un médicament comme spécial ; à la vente, le programme demande de confirmer la présence de l'ordonnance (nom du patient, médecin et n° d'ordonnance facultatifs) puis consigne la vente dans un registre consultable et imprimable. Correction : cocher l'assurance sans choisir de compagnie retirait du stock sans finaliser la vente.",
  "files": [
   {
    "p": "index.html",
    "u": "index.html",
-   "h": "ca298fbe90333158fa2c1866a9ad97028c8ab83bea172f94c87105f15cd3e52a",
-   "s": 497351
+   "h": "5c5df7941ddbf572784a2709d7142fd8d3c893d87cf720515db24ca2f3bb3784",
+   "s": 511279
   },
   {
    "p": "server.js",
