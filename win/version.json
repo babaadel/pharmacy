@@ -1,14 +1,14 @@
 {
- "ver": "1.7.10",
- "n": 21,
- "notes": "اقتراح الطلبية للمالك صار أسماء الأدوية فقط، سطراً لكل دواء، بلا عنوان ولا تاريخ ولا أقسام ولا ترقيم، جاهزاً للإرسال عبر واتساب أو النسخ.",
- "notesFr": "La suggestion de commande pour le propriétaire contient désormais uniquement les noms des médicaments, un par ligne, sans titre, date, rubriques ni numérotation, prête à envoyer par WhatsApp ou à copier.",
+ "ver": "1.7.11",
+ "n": 22,
+ "notes": "تصوير الفاتورة صار يتحقق من الأرقام: اكتب «مجموع الفاتورة كما في الورقة» (أو يقرؤه البرنامج تلقائياً) فيقارنه بمجموع الأسطر، وإن اختلفا يعرض الفرق ويطلب مراجعة الأسطر قبل تأكيد الاستلام. وحُذفت الأسطر الدخيلة مثل «صافي للدفع» وشروط الدفع، وقراءة المجموع بالأوقية الجديدة فقط.",
+ "notesFr": "La lecture de facture vérifie maintenant les chiffres : saisissez le total de la facture papier (ou laissez le programme le lire) et il le compare à la somme des lignes ; en cas d'écart, il affiche la différence et demande de revoir les lignes avant de confirmer la réception. Les lignes parasites (net à payer, conditions de règlement) sont retirées et le total est lu en nouvelles ouguiyas.",
  "files": [
   {
    "p": "index.html",
    "u": "index.html",
-   "h": "1bd1305166a5483f3758e9e5a9c5b00a45fc14cfe96e4b443da009efb125cdc2",
-   "s": 510909
+   "h": "284408c9610d09fe448b9162747cf78b0d287add3b53bd2bc712e202e12e0615",
+   "s": 515836
   },
   {
    "p": "server.js",
