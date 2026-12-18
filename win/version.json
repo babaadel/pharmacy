@@ -1,14 +1,14 @@
 {
- "ver": "1.7.12",
- "n": 23,
- "notes": "تصوير الفاتورة صار يقرأ اسم الشركة من رأس الفاتورة ويقترحه كمورد جديد تلقائياً (تصحّحه إن أخطأ). وصار يتعلّم شكل فاتورة كل مورد: إذا كان للمورد عمود خاص (سعر البيع للجمهور، الخصم، الوحدات المجانية، أو أي اسم آخر) يُنشأ العمود تلقائياً ويُحفظ لهذا المورد، فتظهر الأعمدة نفسها معبّأة في فواتيره التالية. الخصم يُحتسب في سعر الشراء، والوحدات المجانية تدخل المخزون، وسعر الجمهور يصير سعر البيع للأدوية الجديدة.",
- "notesFr": "La lecture de facture lit maintenant le nom de la société en tête de facture et la propose comme nouveau fournisseur (à corriger si besoin). Elle apprend aussi la mise en page de chaque fournisseur : une colonne propre au fournisseur (prix public, remise, unités gratuites ou tout autre nom) est créée automatiquement et mémorisée, puis réapparaît remplie dans ses factures suivantes. La remise est déduite du prix d'achat, les unités gratuites entrent en stock et le prix public devient le prix de vente des nouveaux médicaments.",
+ "ver": "1.7.13",
+ "n": 24,
+ "notes": "تنظيف أسماء الأدوية في تصوير الفاتورة: يُحذف رمز المرجع والحروف الدخيلة في أول الاسم، وبقايا السعر ورقم التشغيلة في آخره، ويُهمل سطر «لا يُصحَّح رقم التشغيلة بعد 48 ساعة» وأرقام الصفحات. وأُصلح خطأ في 1.7.12: كلمات مشوّهة من عنوان الفاتورة (مثل Varna وPxUnN) كانت تتحول إلى أعمدة وهمية؛ صار العمود الجديد لا يُنشأ إلا إذا كانت فيه قيم حقيقية في معظم الأسطر.",
+ "notesFr": "Nettoyage des noms de médicaments à la lecture de facture : suppression du code référence et des caractères parasites en début de nom, des restes de prix et de numéro de lot en fin de nom, et des lignes de notes (correction des lots sous 48 heures, numéro de page). Correction d'un défaut de la 1.7.12 : des mots déformés de l'en-tête (comme Varna ou PxUnN) devenaient de fausses colonnes ; une nouvelle colonne n'est créée que si elle contient de vraies valeurs dans la plupart des lignes.",
  "files": [
   {
    "p": "index.html",
    "u": "index.html",
-   "h": "d559f1f776fb4b15c0f8196dd9a6a0dd62bbe3e375c95f099b5b8364a97dbcde",
-   "s": 539077
+   "h": "a35a3228d7c94e5c329ada60021ca437f7b6a58ad1d12c6ce35bc387cf4379c8",
+   "s": 544298
   },
   {
    "p": "server.js",
