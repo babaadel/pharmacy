@@ -1,14 +1,14 @@
 {
- "ver": "1.7.11",
- "n": 22,
- "notes": "تصوير الفاتورة صار يتحقق من الأرقام: اكتب «مجموع الفاتورة كما في الورقة» (أو يقرؤه البرنامج تلقائياً) فيقارنه بمجموع الأسطر، وإن اختلفا يعرض الفرق ويطلب مراجعة الأسطر قبل تأكيد الاستلام. وحُذفت الأسطر الدخيلة مثل «صافي للدفع» وشروط الدفع، وقراءة المجموع بالأوقية الجديدة فقط.",
- "notesFr": "La lecture de facture vérifie maintenant les chiffres : saisissez le total de la facture papier (ou laissez le programme le lire) et il le compare à la somme des lignes ; en cas d'écart, il affiche la différence et demande de revoir les lignes avant de confirmer la réception. Les lignes parasites (net à payer, conditions de règlement) sont retirées et le total est lu en nouvelles ouguiyas.",
+ "ver": "1.7.12",
+ "n": 23,
+ "notes": "تصوير الفاتورة صار يقرأ اسم الشركة من رأس الفاتورة ويقترحه كمورد جديد تلقائياً (تصحّحه إن أخطأ). وصار يتعلّم شكل فاتورة كل مورد: إذا كان للمورد عمود خاص (سعر البيع للجمهور، الخصم، الوحدات المجانية، أو أي اسم آخر) يُنشأ العمود تلقائياً ويُحفظ لهذا المورد، فتظهر الأعمدة نفسها معبّأة في فواتيره التالية. الخصم يُحتسب في سعر الشراء، والوحدات المجانية تدخل المخزون، وسعر الجمهور يصير سعر البيع للأدوية الجديدة.",
+ "notesFr": "La lecture de facture lit maintenant le nom de la société en tête de facture et la propose comme nouveau fournisseur (à corriger si besoin). Elle apprend aussi la mise en page de chaque fournisseur : une colonne propre au fournisseur (prix public, remise, unités gratuites ou tout autre nom) est créée automatiquement et mémorisée, puis réapparaît remplie dans ses factures suivantes. La remise est déduite du prix d'achat, les unités gratuites entrent en stock et le prix public devient le prix de vente des nouveaux médicaments.",
  "files": [
   {
    "p": "index.html",
    "u": "index.html",
-   "h": "284408c9610d09fe448b9162747cf78b0d287add3b53bd2bc712e202e12e0615",
-   "s": 515836
+   "h": "d559f1f776fb4b15c0f8196dd9a6a0dd62bbe3e375c95f099b5b8364a97dbcde",
+   "s": 539077
   },
   {
    "p": "server.js",
