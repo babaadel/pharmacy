@@ -1,14 +1,14 @@
 {
- "ver": "1.7.13",
- "n": 24,
- "notes": "تنظيف أسماء الأدوية في تصوير الفاتورة: يُحذف رمز المرجع والحروف الدخيلة في أول الاسم، وبقايا السعر ورقم التشغيلة في آخره، ويُهمل سطر «لا يُصحَّح رقم التشغيلة بعد 48 ساعة» وأرقام الصفحات. وأُصلح خطأ في 1.7.12: كلمات مشوّهة من عنوان الفاتورة (مثل Varna وPxUnN) كانت تتحول إلى أعمدة وهمية؛ صار العمود الجديد لا يُنشأ إلا إذا كانت فيه قيم حقيقية في معظم الأسطر.",
- "notesFr": "Nettoyage des noms de médicaments à la lecture de facture : suppression du code référence et des caractères parasites en début de nom, des restes de prix et de numéro de lot en fin de nom, et des lignes de notes (correction des lots sous 48 heures, numéro de page). Correction d'un défaut de la 1.7.12 : des mots déformés de l'en-tête (comme Varna ou PxUnN) devenaient de fausses colonnes ; une nouvelle colonne n'est créée que si elle contient de vraies valeurs dans la plupart des lignes.",
+ "ver": "1.7.14",
+ "n": 25,
+ "notes": "استيراد GIM: إذا كان عمود «QNT Alarme» (حد التنبيه) تشبه قيمه الأسعار لا الكميات فلا يُربط تلقائياً، حتى لا تصير كل الأدوية «ناقصة». ويظهر تنبيه يشرح السبب ويمكنك ربطه يدوياً. وتتطابق بقية أعمدة GIM (الرمز، المصنّع، الاسم التجاري، DCI، الشكل، المخزون، Prix Gros، Prix Public) تلقائياً. ومعه تنظيف أسماء الأدوية في تصوير الفاتورة وإصلاح الأعمدة الوهمية.",
+ "notesFr": "Import GIM : si les valeurs de la colonne « QNT Alarme » (seuil d'alerte) ressemblent à des prix et non à des quantités, elle n'est plus liée automatiquement, afin que tous les médicaments ne passent pas en « rupture proche » ; une note explique pourquoi et vous pouvez la lier à la main. Les autres colonnes GIM (code, fabricant, nom commercial, DCI, forme, stock, Prix Gros, Prix Public) sont reconnues automatiquement.",
  "files": [
   {
    "p": "index.html",
    "u": "index.html",
-   "h": "a35a3228d7c94e5c329ada60021ca437f7b6a58ad1d12c6ce35bc387cf4379c8",
-   "s": 544298
+   "h": "e683ee15349eacb670b1dfbd546b3bfb2f1f5c11eb85cc4521155981b3a3e34d",
+   "s": 545240
   },
   {
    "p": "server.js",
