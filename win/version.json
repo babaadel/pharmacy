@@ -1,20 +1,20 @@
 {
- "ver": "1.7.15",
- "n": 26,
- "notes": "«فحص الطباعة» في الإعدادات ← الطباعة: يبيّن لماذا لا تخرج الورقة — هل نافذة البرنامج مفتوحة بالطباعة الصامتة، حالة الطابعة الافتراضية والطابعتين المختارتين (غير متصلة، انحشار، نفاد الورق)، والمهام العالقة في قائمة الانتظار. وفيه أزرار: «أعد فتح النافذة بالطباعة الصامتة»، «امسح المهام العالقة»، «اطبع وصل تجربة ثم افحص».",
- "notesFr": "« Vérification de l'impression » dans Paramètres › Impression : explique pourquoi le papier ne sort pas — fenêtre du programme ouverte ou non en impression silencieuse, état de l'imprimante par défaut et des imprimantes choisies (hors connexion, bourrage, plus de papier) et tâches bloquées dans la file d'attente. Boutons : « Rouvrir la fenêtre en impression silencieuse », « Effacer les tâches bloquées », « Imprimer un ticket test puis vérifier ».",
+ "ver": "1.7.16",
+ "n": 27,
+ "notes": "فحص الطباعة يعرض الآن اسم الطابعة صاحبة كل مهمة عالقة وحالتها وعدد صفحاتها، وسطراً تقنياً لكل طابعة (التعريف والمنفذ والحالة)، وزر «صفحة اختبار ويندوز» لكل طابعة لفصل عطل الطابعة عن عطل البرنامج.",
+ "notesFr": "La vérification de l'impression affiche maintenant l'imprimante de chaque tâche bloquée, son état et ses pages, une ligne technique par imprimante (pilote, port, état) et un bouton « Page de test Windows » pour chaque imprimante, afin de distinguer une panne d'imprimante d'une panne du programme.",
  "files": [
   {
    "p": "index.html",
    "u": "index.html",
-   "h": "7f9c9151032d185ba439044d0253805bd08384e28d7c017eb2eae7dc0d479441",
-   "s": 553477
+   "h": "963d61703eecd74a009d8a4528b2a0664da71e7d3d03d2bad818ab5929d93576",
+   "s": 554487
   },
   {
    "p": "server.js",
    "u": "server.js",
-   "h": "dd2fec8ef32f24728d01ecccb3592d3dfc20e087ef8a9b320fb17ca868a6388d",
-   "s": 43209
+   "h": "ba97a4722a43f6908d4817914227f30b86f0fb381d62c3925843ccb0a362e476",
+   "s": 44723
   },
   {
    "p": "icon-192.png",

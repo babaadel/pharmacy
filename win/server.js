@@ -155,12 +155,12 @@ async function printDiag() {
   if (!WIN) return d;
   const pr = await browserProcs();
   if (pr === null) d.err.push('procs'); else d.procs = pr.filter(p => p.main).map(p => ({ name: p.name, kiosk: p.kiosk }));
-  const pl = await psJson('Get-CimInstance Win32_Printer | Select-Object Name,Default,PrinterStatus,WorkOffline,DetectedErrorState,PortName | ConvertTo-Json -Compress');
+  const pl = await psJson('Get-CimInstance Win32_Printer | Select-Object Name,Default,PrinterStatus,WorkOffline,DetectedErrorState,PortName,DriverName | ConvertTo-Json -Compress');
   if (pl === null) d.err.push('printers');
-  else d.printers = pl.filter(p => p && p.Name).map(p => ({ name: String(p.Name), def: !!p.Default, status: +p.PrinterStatus || 0, offline: !!p.WorkOffline, errState: +p.DetectedErrorState || 0, port: String(p.PortName || '') }));
-  const jl = await psJson('Get-CimInstance Win32_PrintJob | Select-Object Name,Document,JobStatus,Status | ConvertTo-Json -Compress');
+  else d.printers = pl.filter(p => p && p.Name).map(p => ({ name: String(p.Name), def: !!p.Default, status: +p.PrinterStatus || 0, offline: !!p.WorkOffline, errState: +p.DetectedErrorState || 0, port: String(p.PortName || ''), drv: String(p.DriverName || '') }));
+  const jl = await psJson('Get-CimInstance Win32_PrintJob | Select-Object Name,Document,JobStatus,Status,PagesPrinted,TotalPages | ConvertTo-Json -Compress');
   if (jl === null) d.err.push('jobs');
-  else d.jobs = jl.filter(Boolean).map(j => ({ name: String(j.Name || ''), doc: String(j.Document || '').slice(0, 60), st: String(j.JobStatus || j.Status || '') }));
+  else d.jobs = jl.filter(Boolean).map(j => ({ name: String(j.Name || ''), pr: String(j.Name || '').replace(/,\s*\d+\s*$/, ''), doc: String(j.Document || '').slice(0, 60), st: String(j.JobStatus || j.Status || ''), pg: (+j.PagesPrinted || 0) + '/' + (+j.TotalPages || 0) }));
   return d;
 }
 async function clearPrintJobs() {
@@ -169,6 +169,17 @@ async function clearPrintJobs() {
     'Get-CimInstance Win32_PrintJob | ForEach-Object { Invoke-CimMethod -InputObject $_ -MethodName Delete | Out-Null }']);
   const j = await psJson('Get-CimInstance Win32_PrintJob | Select-Object Name | ConvertTo-Json -Compress');
   return { ok: !r.e, left: j ? j.length : -1 };
+}
+/* صفحة اختبار ويندوز لطابعة بعينها: تفصل بين عطل الطابعة/التعريف وعطل البرنامج */
+async function winTestPage(name) {
+  name = String(name || '').slice(0, 200);
+  if (!name) return { ok: false };
+  if (process.env.PHARM_DIAG || !WIN) return { ok: true, fake: true, name };
+  const env = Object.assign({}, process.env, { PHARM_PN: name });
+  let r = await run('powershell', ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-Command',
+    "$n=$env:PHARM_PN; $p=Get-CimInstance Win32_Printer | Where-Object { $_.Name -eq $n } | Select-Object -First 1; if(-not $p){ exit 3 }; $r=Invoke-CimMethod -InputObject $p -MethodName PrintTestPage; if($r.ReturnValue -ne 0){ exit 4 }"], { env });
+  if (r.e) r = await run('rundll32', ['printui.dll,PrintUIEntry', '/k', '/n', name]);
+  return { ok: !r.e, name };
 }
 /* إعادة فتح نافذة البرنامج بالطباعة الصامتة: تُنهى كل عمليات المتصفح الخاصة بملف البرنامج ثم تُفتح من جديد */
 async function relaunchApp() {
@@ -535,6 +546,15 @@ async function api(req, res, u) {
   if (p === '/api/print/clear' && m === 'POST') {
     if (!local) return send(res, 403, { ok: false });
     try { return send(res, 200, await clearPrintJobs()); } catch (e) { return send(res, 200, { ok: false, error: String(e.message || e) }); }
+  }
+  if (p === '/api/print/testpage' && m === 'POST') {
+    if (!local) return send(res, 403, { ok: false });
+    try {
+      let b = ''; req.on('data', c => { if (b.length < 4000) b += c; });
+      await new Promise(r => req.on('end', r));
+      let nm = ''; try { nm = JSON.parse(b || '{}').name; } catch (e) {}
+      return send(res, 200, await winTestPage(nm));
+    } catch (e) { return send(res, 200, { ok: false, error: String(e.message || e) }); }
   }
   if (p === '/api/print/relaunch' && m === 'POST') {
     if (!local) return send(res, 403, { ok: false });

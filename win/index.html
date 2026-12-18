@@ -1323,9 +1323,11 @@ function prDiagOutHTML(){
     want.forEach(function(n){var p=P.filter(function(x){return x.name===n;})[0];
       if(!p){no(L2('الطابعة المختارة غير ظاهرة في ويندوز:','L\'imprimante choisie n\'apparaît pas dans Windows :')+' '+B(n));return;}
       var why=p.errState===4?L2('نفد الورق','plus de papier'):p.errState===6?L2('نفد الحبر','plus d\'encre'):p.errState===7?L2('الغطاء مفتوح','capot ouvert'):p.errState===8?L2('انحشار ورق','bourrage papier'):(p.offline||p.status===7||p.errState===9)?L2('غير متصلة (قد تكون مطفأة أو الكابل غير موصول)','hors connexion (éteinte ou câble débranché)'):p.status===6?L2('متوقفة','arrêtée'):'';
-      if(why)no(B(n)+' — '+why);else ok(B(n)+' — '+L2('جاهزة','prête'));});}
+      if(why)no(B(n)+' — '+why);else ok(B(n)+' — '+L2('جاهزة','prête'));
+      L.push('<div class="mute" dir="ltr" style="font-size:12px;margin:-2px 0 4px">'+esc((p.drv||'')+' · '+p.port+' · status '+p.status+' · err '+p.errState+' · offline '+(p.offline?1:0))+'</div>');});
+    P.forEach(function(p,i){if(!virt.test(p.name))L.push('<div style="margin:2px 0 6px"><button class="btn" data-act="pr-testpage" data-i="'+i+'">'+L2('صفحة اختبار ويندوز','Page de test Windows')+' — <span dir="ltr">'+esc(p.name)+'</span></button></div>');});}
   if(err.indexOf('jobs')>=0)inf(L2('تعذّرت قراءة قائمة الانتظار.','Impossible de lire la file d\'attente.'));
-  else if(J.length){no(L2('في قائمة الانتظار','Dans la file d\'attente')+' '+J.length+' '+L2('مهمة عالقة','tâche(s) bloquée(s)')+': '+J.slice(0,3).map(function(j){return B((j.doc||j.name)+(j.st?' ('+j.st+')':''));}).join(' · '));btn('pr-clear',L2('امسح المهام العالقة','Effacer les tâches bloquées'));}
+  else if(J.length){no(L2('في قائمة الانتظار','Dans la file d\'attente')+' '+J.length+' '+L2('مهمة عالقة','tâche(s) bloquée(s)')+': '+J.slice(0,3).map(function(j){return B((j.pr?j.pr+' — ':'')+(j.doc||j.name)+' ['+(j.st||'?')+(j.pg?', '+j.pg:'')+']');}).join(' · '));btn('pr-clear',L2('امسح المهام العالقة','Effacer les tâches bloquées'));}
   else ok(L2('لا توجد مهام عالقة في قائمة الانتظار.','Aucune tâche bloquée dans la file d\'attente.'));
   var lr=R.filter(function(r){return r.name;}).pop();if(lr&&lr.ok===false)no(L2('تعذّر على البرنامج جعل الطابعة المختارة افتراضية تلقائياً، فيُطبع على الطابعة الافتراضية في ويندوز. اجعل طابعة الوصل هي الافتراضية من إعدادات ويندوز.','Le programme n\'a pas pu définir l\'imprimante choisie par défaut ; l\'impression part sur l\'imprimante par défaut de Windows. Définissez l\'imprimante de tickets par défaut dans Windows.'));
   if(!bad)inf(L2('لا أرى عطلاً ظاهراً. إن لم تخرج الورقة فاطبع صفحة اختبار من ويندوز لكل طابعة وأخبر المطوّر بالنتيجة.','Je ne vois aucune panne apparente. Si le papier ne sort pas, imprimez une page de test depuis Windows pour chaque imprimante et informez le développeur.'));
@@ -2984,6 +2986,7 @@ var acts={
  'pr-diag':function(){prDiagRun();},
  'pr-diag-print':function(){var i=testInv();doPrint(saleRcHTML(i),'rc',receiptText(i));PRD.st='busy';prDiagDraw();setTimeout(prDiagRun,6000);},
  'pr-relaunch':function(){fetch('/api/print/relaunch',{method:'POST'}).then(function(){toast(L2('تُعاد فتح النافذة…','Réouverture de la fenêtre…'));}).catch(function(){});},
+ 'pr-testpage':function(t){var p=((PRD.d||{}).printers||[])[+t.dataset.i];if(!p)return;fetch('/api/print/testpage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:p.name})}).then(function(r){return r.json();}).then(function(j){toast(j&&j.ok?L2('أُرسلت صفحة الاختبار، انتظر خروجها','Page de test envoyée, patientez'):L2('تعذّر إرسالها','Envoi impossible'));setTimeout(prDiagRun,6000);}).catch(function(){});},
  'pr-clear':function(){fetch('/api/print/clear',{method:'POST'}).then(function(){toast(L2('مُسحت المهام العالقة','Tâches bloquées effacées'));prDiagRun();}).catch(function(){});},
  'spend-open':function(){var k=ui.cashDay||ymdOf(new Date()),c=dayCash(k);openModal('ما صرفه البائع','<div class="lines">'+(c.ex.length?c.ex.map(cashMv).join(''):'<div class="empty" style="padding:12px 0">لم يُسجَّل صرف في هذا اليوم</div>')+'</div><div class="fx" style="margin-top:12px"><button class="btn primary" data-act="exp-new">'+ic('plus')+' صرف جديد</button></div>');},
  'upd-check':function(){updCheck(false);},
