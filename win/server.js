@@ -170,6 +170,24 @@ async function clearPrintJobs() {
   const j = await psJson('Get-CimInstance Win32_PrintJob | Select-Object Name | ConvertTo-Json -Compress');
   return { ok: !r.e, left: j ? j.length : -1 };
 }
+/* عدّادات طوابير الطباعة في ويندوز (مهام منتهية، صفحات، أخطاء): الفرق قبل الطباعة وبعدها يُظهر أين ذهبت المهمة */
+let fakeCtr = 0;
+async function printCounters() {
+  if (process.env.PHARM_DIAG) {
+    fakeCtr++;
+    const mode = process.env.PHARM_FAKE_WATCH || 'ok', late = fakeCtr % 2 === 0 ? 1 : 0;
+    const ep = { name: 'EPSON TM-T20II Receipt5', jobs: 10, pages: 10, queued: 0, err: 0, notready: 0, paper: 0 };
+    const cn = { name: 'Canon LBP6030/6040/6018L', jobs: 3, pages: 3, queued: 8, err: 0, notready: 0, paper: 0 };
+    if (mode === 'ok') { ep.jobs += late; ep.pages += late; }
+    if (mode === 'wrong') { cn.jobs += late; cn.pages += late; }
+    if (mode === 'err') { ep.jobs += late; ep.err += late; }
+    return { ok: true, q: [ep, cn] };
+  }
+  if (!WIN) return { ok: true, q: [] };
+  const l = await psJson("Get-CimInstance Win32_PerfFormattedData_Spooler_PrintQueue | Where-Object { $_.Name -ne '_Total' } | Select-Object Name,TotalJobsPrinted,TotalPagesPrinted,Jobs,JobErrors,NotReadyErrors,OutOfPaperErrors | ConvertTo-Json -Compress");
+  if (l === null) return { ok: false, q: [] };
+  return { ok: true, q: l.filter(x => x && x.Name).map(x => ({ name: String(x.Name), jobs: +x.TotalJobsPrinted || 0, pages: +x.TotalPagesPrinted || 0, queued: +x.Jobs || 0, err: +x.JobErrors || 0, notready: +x.NotReadyErrors || 0, paper: +x.OutOfPaperErrors || 0 })) };
+}
 /* صفحة اختبار ويندوز لطابعة بعينها: تفصل بين عطل الطابعة/التعريف وعطل البرنامج */
 async function winTestPage(name) {
   name = String(name || '').slice(0, 200);
@@ -542,6 +560,10 @@ async function api(req, res, u) {
   if (p === '/api/print/diag') {
     try { return send(res, 200, await printDiag()); }
     catch (e) { return send(res, 200, { ok: false, error: String(e.message || e) }); }
+  }
+  if (p === '/api/print/counters') {
+    try { return send(res, 200, await printCounters()); }
+    catch (e) { return send(res, 200, { ok: false, q: [], error: String(e.message || e) }); }
   }
   if (p === '/api/print/clear' && m === 'POST') {
     if (!local) return send(res, 403, { ok: false });
