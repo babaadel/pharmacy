@@ -1,20 +1,20 @@
 {
- "ver": "1.7.14",
- "n": 25,
- "notes": "استيراد GIM: إذا كان عمود «QNT Alarme» (حد التنبيه) تشبه قيمه الأسعار لا الكميات فلا يُربط تلقائياً، حتى لا تصير كل الأدوية «ناقصة». ويظهر تنبيه يشرح السبب ويمكنك ربطه يدوياً. وتتطابق بقية أعمدة GIM (الرمز، المصنّع، الاسم التجاري، DCI، الشكل، المخزون، Prix Gros، Prix Public) تلقائياً. ومعه تنظيف أسماء الأدوية في تصوير الفاتورة وإصلاح الأعمدة الوهمية.",
- "notesFr": "Import GIM : si les valeurs de la colonne « QNT Alarme » (seuil d'alerte) ressemblent à des prix et non à des quantités, elle n'est plus liée automatiquement, afin que tous les médicaments ne passent pas en « rupture proche » ; une note explique pourquoi et vous pouvez la lier à la main. Les autres colonnes GIM (code, fabricant, nom commercial, DCI, forme, stock, Prix Gros, Prix Public) sont reconnues automatiquement.",
+ "ver": "1.7.15",
+ "n": 26,
+ "notes": "«فحص الطباعة» في الإعدادات ← الطباعة: يبيّن لماذا لا تخرج الورقة — هل نافذة البرنامج مفتوحة بالطباعة الصامتة، حالة الطابعة الافتراضية والطابعتين المختارتين (غير متصلة، انحشار، نفاد الورق)، والمهام العالقة في قائمة الانتظار. وفيه أزرار: «أعد فتح النافذة بالطباعة الصامتة»، «امسح المهام العالقة»، «اطبع وصل تجربة ثم افحص».",
+ "notesFr": "« Vérification de l'impression » dans Paramètres › Impression : explique pourquoi le papier ne sort pas — fenêtre du programme ouverte ou non en impression silencieuse, état de l'imprimante par défaut et des imprimantes choisies (hors connexion, bourrage, plus de papier) et tâches bloquées dans la file d'attente. Boutons : « Rouvrir la fenêtre en impression silencieuse », « Effacer les tâches bloquées », « Imprimer un ticket test puis vérifier ».",
  "files": [
   {
    "p": "index.html",
    "u": "index.html",
-   "h": "e683ee15349eacb670b1dfbd546b3bfb2f1f5c11eb85cc4521155981b3a3e34d",
-   "s": 545240
+   "h": "7f9c9151032d185ba439044d0253805bd08384e28d7c017eb2eae7dc0d479441",
+   "s": 553477
   },
   {
    "p": "server.js",
    "u": "server.js",
-   "h": "ad0bcb4c04e72546c28fc6e04906669f0b352875779c20320935f30428a45418",
-   "s": 38940
+   "h": "dd2fec8ef32f24728d01ecccb3592d3dfc20e087ef8a9b320fb17ca868a6388d",
+   "s": 43209
   },
   {
    "p": "icon-192.png",

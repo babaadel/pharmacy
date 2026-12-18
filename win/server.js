@@ -132,6 +132,55 @@ async function routePrinter(name) {
   return r;
 }
 
+/* ---------- فحص الطباعة: حالة النافذة والطابعات والمهام العالقة ليعرف المستخدم لماذا لا تخرج الورقة ---------- */
+async function psJson(script) {
+  const r = await run('powershell', ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-Command',
+    '[Console]::OutputEncoding=[Text.Encoding]::UTF8; ' + script]);
+  const t = r.so.trim();
+  if (!t) return r.e ? null : [];
+  try { const j = JSON.parse(t); return Array.isArray(j) ? j : (j == null ? [] : [j]); } catch (e) { return null; }
+}
+async function browserProcs() {
+  const l = await psJson("Get-CimInstance Win32_Process | Where-Object { $_.Name -in 'chrome.exe','msedge.exe' } | Select-Object ProcessId,Name,CommandLine | ConvertTo-Json -Compress");
+  if (l === null) return null;
+  const prof = path.join(DATA, 'browser').toLowerCase();
+  return l.filter(p => p && p.CommandLine).map(p => {
+    const c = String(p.CommandLine);
+    return { pid: +p.ProcessId, name: String(p.Name || ''), main: !/--type=/.test(c), ours: c.toLowerCase().indexOf(prof) >= 0, kiosk: /--kiosk-printing/.test(c) };
+  }).filter(p => p.ours);
+}
+async function printDiag() {
+  if (process.env.PHARM_DIAG) return JSON.parse(process.env.PHARM_DIAG);
+  const d = { ok: true, win: WIN, procs: [], printers: [], jobs: [], route: routeLog.slice(-6), err: [] };
+  if (!WIN) return d;
+  const pr = await browserProcs();
+  if (pr === null) d.err.push('procs'); else d.procs = pr.filter(p => p.main).map(p => ({ name: p.name, kiosk: p.kiosk }));
+  const pl = await psJson('Get-CimInstance Win32_Printer | Select-Object Name,Default,PrinterStatus,WorkOffline,DetectedErrorState,PortName | ConvertTo-Json -Compress');
+  if (pl === null) d.err.push('printers');
+  else d.printers = pl.filter(p => p && p.Name).map(p => ({ name: String(p.Name), def: !!p.Default, status: +p.PrinterStatus || 0, offline: !!p.WorkOffline, errState: +p.DetectedErrorState || 0, port: String(p.PortName || '') }));
+  const jl = await psJson('Get-CimInstance Win32_PrintJob | Select-Object Name,Document,JobStatus,Status | ConvertTo-Json -Compress');
+  if (jl === null) d.err.push('jobs');
+  else d.jobs = jl.filter(Boolean).map(j => ({ name: String(j.Name || ''), doc: String(j.Document || '').slice(0, 60), st: String(j.JobStatus || j.Status || '') }));
+  return d;
+}
+async function clearPrintJobs() {
+  if (process.env.PHARM_DIAG || !WIN) return { ok: true, fake: true };
+  const r = await run('powershell', ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-Command',
+    'Get-CimInstance Win32_PrintJob | ForEach-Object { Invoke-CimMethod -InputObject $_ -MethodName Delete | Out-Null }']);
+  const j = await psJson('Get-CimInstance Win32_PrintJob | Select-Object Name | ConvertTo-Json -Compress');
+  return { ok: !r.e, left: j ? j.length : -1 };
+}
+/* إعادة فتح نافذة البرنامج بالطباعة الصامتة: تُنهى كل عمليات المتصفح الخاصة بملف البرنامج ثم تُفتح من جديد */
+async function relaunchApp() {
+  if (WIN && !process.env.PHARM_DIAG) {
+    const pr = await psJson("Get-CimInstance Win32_Process | Where-Object { $_.Name -in 'chrome.exe','msedge.exe' } | Select-Object ProcessId,CommandLine | ConvertTo-Json -Compress");
+    const prof = path.join(DATA, 'browser').toLowerCase();
+    (pr || []).filter(p => p && p.CommandLine && String(p.CommandLine).toLowerCase().indexOf(prof) >= 0).forEach(p => { run('taskkill', ['/PID', String(p.ProcessId), '/F', '/T']); });
+    await new Promise(r => setTimeout(r, 1800));
+  }
+  openApp();
+}
+
 /* ---------- جلسات الهاتف ---------- */
 const sessions = new Map();
 function newSession() {
@@ -478,6 +527,20 @@ async function api(req, res, u) {
   if (p === '/api/printers') {
     try { const list = await listPrinters(); return send(res, 200, { ok: true, printers: list, platform: process.platform }); }
     catch (e) { return send(res, 200, { ok: false, printers: [], error: String(e.message || e) }); }
+  }
+  if (p === '/api/print/diag') {
+    try { return send(res, 200, await printDiag()); }
+    catch (e) { return send(res, 200, { ok: false, error: String(e.message || e) }); }
+  }
+  if (p === '/api/print/clear' && m === 'POST') {
+    if (!local) return send(res, 403, { ok: false });
+    try { return send(res, 200, await clearPrintJobs()); } catch (e) { return send(res, 200, { ok: false, error: String(e.message || e) }); }
+  }
+  if (p === '/api/print/relaunch' && m === 'POST') {
+    if (!local) return send(res, 403, { ok: false });
+    send(res, 200, { ok: true });
+    setTimeout(() => { relaunchApp().catch(() => {}); }, 400);
+    return;
   }
   if (p === '/api/printer/log' && process.env.PHARM_PRINTERS) return send(res, 200, { log: routeLog });
   if (p === '/api/printer/default' && m === 'POST') {
