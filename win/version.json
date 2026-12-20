@@ -1,14 +1,14 @@
 {
- "ver": "1.7.17",
- "n": 28,
- "notes": "زر «راقب الطباعة» في فحص الطباعة: يطبع وصل تجربة ثم يقارن عدّادات طوابير ويندوز قبل الطباعة وبعدها ليبيّن أين ذهبت المهمة (الطابعة المختارة أم غيرها، أنهتها دون خطأ أم لا، أم لم تُرسَل أصلاً) مع ما فعله المتصفح.",
- "notesFr": "Bouton « Surveiller l'impression » dans la vérification : imprime un ticket test puis compare les compteurs des files Windows avant/après pour montrer où est partie la tâche (imprimante choisie ou autre, terminée sans erreur ou non, ou jamais envoyée), avec ce qu'a fait le navigateur.",
+ "ver": "1.7.18",
+ "n": 29,
+ "notes": "قراءة الفواتير التي تأتي فيها الكمية قبل اسم الدواء (مثل G.Pharma): الكمية والسعر والمبلغ والتشغيلة تُقرأ بالحساب الصحيح، ويُملأ تاريخ الفاتورة تلقائياً. وإذا لم يطابق مجموع الأسطر مجموع الفاتورة تُعاد القراءة تلقائياً بعد إزالة خطوط الجدول ويُختار الأفضل.",
+ "notesFr": "Lecture des factures où la quantité précède le nom du médicament (ex. G.Pharma) : quantité, prix, montant et lot sont lus avec le bon calcul, et la date de la facture est remplie automatiquement. Si la somme des lignes ne correspond pas au total de la facture, la lecture est refaite automatiquement sans les traits du tableau et la meilleure est gardée.",
  "files": [
   {
    "p": "index.html",
    "u": "index.html",
-   "h": "8ce8720c3656b1b39ef9b7208931c696728b294e686d5a4422fac1cab4bce630",
-   "s": 560806
+   "h": "6c0ed2d8ff7ebc1d0532f3f92d6c097b07b668cf1524792d27481f8460642c79",
+   "s": 569422
   },
   {
    "p": "server.js",
