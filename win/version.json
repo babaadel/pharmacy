@@ -1,14 +1,14 @@
 {
- "ver": "1.7.18",
- "n": 29,
- "notes": "قراءة الفواتير التي تأتي فيها الكمية قبل اسم الدواء (مثل G.Pharma): الكمية والسعر والمبلغ والتشغيلة تُقرأ بالحساب الصحيح، ويُملأ تاريخ الفاتورة تلقائياً. وإذا لم يطابق مجموع الأسطر مجموع الفاتورة تُعاد القراءة تلقائياً بعد إزالة خطوط الجدول ويُختار الأفضل.",
- "notesFr": "Lecture des factures où la quantité précède le nom du médicament (ex. G.Pharma) : quantité, prix, montant et lot sont lus avec le bon calcul, et la date de la facture est remplie automatiquement. Si la somme des lignes ne correspond pas au total de la facture, la lecture est refaite automatiquement sans les traits du tableau et la meilleure est gardée.",
+ "ver": "1.7.19",
+ "n": 30,
+ "notes": "قراءة الفواتير أدقّ: تُدمج الأرقام من القراءة الثانية الخاصة بالأرقام مع أسماء الأدوية، ويُتحقق من الكمية والسعر والمبلغ بالحساب ومن مجموع الفاتورة، فلا تعتمد النتيجة على دقة الصورة. وإن بقي خطأ ففي «أعمدة هذه الفاتورة» زر «نسخ نص القراءة للمطور» لإرسال النص إليّ.",
+ "notesFr": "Lecture des factures plus fiable : les nombres de la seconde lecture (chiffres) sont fusionnés avec les noms des médicaments, et la quantité, le prix et le montant sont vérifiés par le calcul et par le total de la facture. En cas d'erreur, le bouton « Copier le texte lu pour le développeur » (dans « Colonnes de cette facture ») permet de m'envoyer le texte.",
  "files": [
   {
    "p": "index.html",
    "u": "index.html",
-   "h": "6c0ed2d8ff7ebc1d0532f3f92d6c097b07b668cf1524792d27481f8460642c79",
-   "s": 569422
+   "h": "7f314d90a8f1ce14b18f8cc5bd1886416b9b7b8ebe324cf871e25c48eb09288c",
+   "s": 576681
   },
   {
    "p": "server.js",
