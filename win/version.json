@@ -1,14 +1,14 @@
 {
- "ver": "1.7.19",
- "n": 30,
- "notes": "قراءة الفواتير أدقّ: تُدمج الأرقام من القراءة الثانية الخاصة بالأرقام مع أسماء الأدوية، ويُتحقق من الكمية والسعر والمبلغ بالحساب ومن مجموع الفاتورة، فلا تعتمد النتيجة على دقة الصورة. وإن بقي خطأ ففي «أعمدة هذه الفاتورة» زر «نسخ نص القراءة للمطور» لإرسال النص إليّ.",
- "notesFr": "Lecture des factures plus fiable : les nombres de la seconde lecture (chiffres) sont fusionnés avec les noms des médicaments, et la quantité, le prix et le montant sont vérifiés par le calcul et par le total de la facture. En cas d'erreur, le bouton « Copier le texte lu pour le développeur » (dans « Colonnes de cette facture ») permet de m'envoyer le texte.",
+ "ver": "1.7.20",
+ "n": 31,
+ "notes": "قراءة فواتير الشركات الأخرى (رحمة، سوماف، وما يشبههما): يُحلّ كل سطر حسابياً (الكمية × السعر = المبلغ) مهما كان ترتيب الأعمدة، فتصحّ الكمية والسعر والمبلغ، وتُقرأ التشغيلة وتاريخ الانتهاء، وتُكمَل الأسطر التي اختلّت قراءتها من مجموع الفاتورة. وتُقرأ الفاتورة التي تبدأ بالكمية ثم التشغيلة ثم الاسم.",
+ "notesFr": "Lecture des factures d'autres fournisseurs (Rahma, Somaphar et similaires) : chaque ligne est résolue par le calcul (quantité × prix = montant) quel que soit l'ordre des colonnes ; quantité, prix et montant deviennent justes, le lot et la date d'expiration sont lus, et les lignes mal lues sont complétées à partir du total de la facture. Les factures qui commencent par la quantité puis le lot puis le nom sont aussi lues.",
  "files": [
   {
    "p": "index.html",
    "u": "index.html",
-   "h": "7f314d90a8f1ce14b18f8cc5bd1886416b9b7b8ebe324cf871e25c48eb09288c",
-   "s": 576681
+   "h": "c4ab9c96dddd8c2078b587703438a5fa0a3f6450b7d362bde137d9d14afddf5e",
+   "s": 586326
   },
   {
    "p": "server.js",
