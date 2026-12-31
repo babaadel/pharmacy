@@ -1,13 +1,15 @@
 /* صيدليتي: يعمل بدون إنترنت. يحفظ الصفحة والخطوط ومحرك قراءة الفواتير عند أول زيارة ثم يشغّلها من الجهاز. */
-var CACHE='sayidaliyati-v34';
+var CACHE='sayidaliyati-v35';
 var SHELL=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png'];
 var OCR_DIR='vendor/tesseract/';
+/* القارئ الجديد كبير: له تخزين مستقل لا يُمسح مع كل تحديث للتطبيق */
+var PP_DIR='vendor/ppocr/',PP_CACHE='sayidaliyati-ocr-v1';
 self.addEventListener('install',function(e){
   /* cache:'reload' يتجاوز ذاكرة المتصفح المؤقتة، فتُحفظ دائماً أحدث نسخة من الصفحة */
   e.waitUntil(caches.open(CACHE).then(function(c){return Promise.all(SHELL.map(function(u){return fetch(new Request(u,{cache:'reload'})).then(function(r){if(!r.ok)throw new Error(u);return c.put(u,r);});}));}).then(function(){return self.skipWaiting();}));
 });
 self.addEventListener('activate',function(e){
-  e.waitUntil(caches.keys().then(function(keys){return Promise.all(keys.filter(function(k){return k!==CACHE;}).map(function(k){return caches.delete(k);}));}).then(function(){return self.clients.claim();}));
+  e.waitUntil(caches.keys().then(function(keys){return Promise.all(keys.filter(function(k){return k!==CACHE&&k!==PP_CACHE;}).map(function(k){return caches.delete(k);}));}).then(function(){return self.clients.claim();}));
 });
 /* ملفات محرك القراءة (OCR) كبيرة، فتُحمَّل في الخلفية بعد فتح التطبيق، ولا تؤخر التثبيت */
 function precacheOcr(){
@@ -46,6 +48,10 @@ self.addEventListener('fetch',function(e){
       }).catch(function(){return hit||Response.error();});
       e.waitUntil(net.catch(function(){}));
       return hit||net;});}));
+    return;
+  }
+  if(u.pathname.indexOf('/'+PP_DIR)>-1){
+    e.respondWith(caches.open(PP_CACHE).then(function(c){return c.match(req,{ignoreSearch:true}).then(function(hit){return hit||fetch(req);});}));
     return;
   }
   /* ملفات القراءة تُخدَّم من التخزين أولاً دائماً */

@@ -1,0 +1,4 @@
+det.onnx, rec.onnx, keys.json: PP-OCRv6 small (PaddleOCR, PaddlePaddle Authors) - Apache License 2.0, ONNX conversion from RapidOCR (Apache License 2.0).
+https://github.com/PaddlePaddle/PaddleOCR  https://github.com/RapidAI/RapidOCR
+ort.wasm.min.js, ort-wasm-simd-threaded.mjs, ort-wasm-simd-threaded.wasm: onnxruntime-web 1.22.0 (Microsoft) - MIT License.
+https://github.com/microsoft/onnxruntime
