@@ -1,5 +1,5 @@
 /* صيدليتي: يعمل بدون إنترنت. يحفظ الصفحة والخطوط ومحرك قراءة الفواتير عند أول زيارة ثم يشغّلها من الجهاز. */
-var CACHE='sayidaliyati-v36';
+var CACHE='sayidaliyati-v37';
 var SHELL=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png'];
 var OCR_DIR='vendor/tesseract/';
 /* القارئ الجديد كبير: له تخزين مستقل لا يُمسح مع كل تحديث للتطبيق */
