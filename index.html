@@ -1766,7 +1766,7 @@ function ppReady(){if(PPO.ok)return PPO.ok;
   PPO.ok=new Promise(function(ok){if(!window.Worker||!window.OffscreenCanvas||!window.createImageBitmap||window.__NO_PP){ok(false);return;}
     try{var w=PPO.w=new Worker(absUrl(PPO.dir+'worker.js'));w.onmessage=function(e){var d=e.data,q=PPO.p[d.id];if(!q)return;if('p' in d){if(OCR.onp)OCR.onp(d.p);return;}delete PPO.p[d.id];d.e?q[1](new Error(d.e)):q[0](d.r);};
       w.onerror=function(){Object.keys(PPO.p).forEach(function(k){PPO.p[k][1](new Error('worker'));delete PPO.p[k];});ok(false);};
-      ppSend({warm:true}).then(function(){ok(true);},function(){ok(false);});}catch(e){ok(false);}});
+      var tm=setTimeout(function(){ok(false);},window.__PP_WAIT||120000);ppSend({warm:true}).then(function(){clearTimeout(tm);ok(true);},function(){clearTimeout(tm);ok(false);});}catch(e){ok(false);}});
   PPO.ok.then(function(v){if(!v)PPO.ok=null;});return PPO.ok;}
 function ppSend(m,tr){return new Promise(function(ok,no){m.id=++PPO.n;PPO.p[m.id]=[ok,no];PPO.w.postMessage(m,tr||[]);});}
 /* يصفّ الكلمات في أسطر: كل كلمة تتبع جارتها عن يسارها مع مراعاة ميل الورقة في موضعها */
