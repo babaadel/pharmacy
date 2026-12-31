@@ -1801,7 +1801,7 @@ function ppTable(rows){var hi=-1,cols=null,i;for(i=0;i<rows.length&&!cols;i++){c
         if(isD?q!=='exp':q==='exp')d+=1e5;if(isN&&q==='name')d+=1e4;if(!isD&&!isN&&/^(qty|cost|net|tot|pvp|disc|free|tax)$/.test(q)&&!(q==='disc'&&/^\d[\d.,]*\s*%$/.test(t)))d+=1e5;if(!isD&&!isN&&let4>=4&&/\s/.test(t)&&q!=='name')d+=1e4;
         if(q==='name'&&!isD&&!isN&&let4>=3&&!onX)d=Math.max(0,d-(nameC.rr-nameC.l)*1.5);
         if(d<bd){bd=d;best=c;}});
-      if(!best||bd>=1e5)return;if(best.r==='name')nm.push(t);else if(best.r!=='x'){if(g[best.r]&&best.r==='lot')two=true;/* رقمان في خانة واحدة (أحدهما بخط اليد): نأخذ الأقرب إلى العمود ونطلب المراجعة */if(!g[best.r]||bd<gd[best.r]){g[best.r]=t;gd[best.r]=bd;}}});
+      if(!best||bd>=1e5)return;if(best.r==='name'){if(nm.length&&/^[A-Z]{0,3}\d{6,}[A-Z]?$/i.test(t.replace(/\s/g,'')))two=true;/* رقم تشغيلة كُتب بالقلم بجانب الاسم: لا يدخل في الاسم، ويُطلب من المستخدم مراجعته */else nm.push(t);}else if(best.r!=='x'){if(best.r==='lot'){if(!/\d/.test(t)&&t.length<3)return;if(g.lot&&t.length>3&&g.lot.length>3)two=true;}/* رقمان في خانة واحدة (أحدهما بخط اليد): نأخذ الأقرب إلى العمود ونطلب المراجعة */if(!g[best.r]||bd<gd[best.r]){g[best.r]=t;gd[best.r]=bd;}}});
     var name=nm.join(' ').replace(/\s+/g,' ').trim(),lm=/\bLOT\b\s*[:.;°]*\s*([A-Za-z0-9][A-Za-z0-9\-\/]{2,})/i.exec(flat),xm=/\bEXP\b\s*[:.;]*\s*([\d\/.\-]{5,10})/i.exec(flat);
     if((lm||xm)&&last&&!(g.qty&&g.cost)){if(lm&&!last.lot)last.lot=lm[1];if(xm&&!last.expiry)last.expiry=ppIso(ocrDate(xm[1]));continue;}
     var q=layNum(g.qty),p=layNum(g.cost),t2=layNum(g.tot),dc=layNum(String(g.disc||'').replace('%','')),nt=layNum(g.net);if(!(p>0)&&nt>0)p=nt;if(!name||!/[A-Za-zÀ-ÿ]{3,}/.test(name))continue;
@@ -1817,7 +1817,7 @@ function ppParse(r,pr){var L=ppTable(r.pp);if(!L)return pr;var ok=L.filter(funct
   if(pr.total>0&&L.every(function(l){return l.qty>0&&l.unit_cost>0;})&&Math.abs(s1-pr.total)<=Math.max(1,pr.total*0.0005))ok=L.length;var ok0=(pr.lines||[]).filter(function(l){return l.line_total>0&&Math.abs(l.qty*l.unit_cost-l.line_total)<=Math.max(0.06,0.003*l.line_total);}).length;
   if(ok<L.length*0.6||ok<ok0){/* أرقام لا يصحّ حسابها: لا نقبل أسطراً قد تُلصق كمية دواء بدواء آخر إلا إن طابق مجموعها مجموع الفاتورة */
     var s0=(pr.lines||[]).reduce(function(a,l){return a+(+l.line_total||0);},0);if(!(pr.total>0&&Math.abs(s0-pr.total)<=Math.max(1,pr.total*0.0005)))pr.lines=[];return pr;}L.forEach(function(l){delete l.ri;delete l.nx;delete l.more;delete l.chk;});pr.lines=L;
-  if(!pr.invoice_no)r.pp.some(function(w){return w.some(function(b){var m=/^\*?(F[A-Z]\d{5,})\*?$/.exec(b.t.replace(/\s+/g,''));if(m)pr.invoice_no=m[1];return !!m;});});
+  if(!pr.invoice_no)r.pp.some(function(w){return w.some(function(b){var m=/^\*?((?:\d{2})?F[A-Z]\d{4,})\*?$/.exec(b.t.replace(/\s+/g,''));if(m)pr.invoice_no=m[1];return !!m;});});
   /* مجموع الفاتورة: إن لم يُقرأ عنوانه نبحث تحت الجدول عن رقم يساوي مجموع الأسطر تماماً */
   var sum=L.reduce(function(a,l){return a+(l.line_total||0);},0);if(!(pr.total>0)&&sum>0)r.pp.forEach(function(w){w.forEach(function(b){var mt=/(\d[\d ]*[.,]\d{2})\s*$/.exec(b.t),v=mt?layNum(mt[1]):NaN;if(Math.abs(v-sum)<0.05)pr.total=v;});});
   return pr;}
