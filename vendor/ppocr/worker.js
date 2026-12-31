@@ -1,11 +1,12 @@
 /* قارئ الفواتير PP-OCRv6 (PaddleOCR، رخصة Apache-2.0) عبر onnxruntime-web (رخصة MIT). يعمل كله على الجهاز بدون إنترنت. */
 importScripts('ort.wasm.min.js');
 ort.env.wasm.numThreads=self.crossOriginIsolated?Math.min(4,navigator.hardwareConcurrency||1):1;
-ort.env.wasm.wasmPaths=new URL('./',self.location.href).href;
+/* خادم ويندوز لا يعرّف ملفات mjs، فنحمّلها بأنفسنا ونسلّمها للمحرك جاهزة */
+function ortFiles(){return get('ort-wasm-simd-threaded.mjs').then(function(b){ort.env.wasm.wasmPaths={mjs:URL.createObjectURL(new Blob([b],{type:'text/javascript'})),wasm:new URL('ort-wasm-simd-threaded.wasm',self.location.href).href};});}
 var ready=null;
 function get(u,type){return fetch(u).then(function(r){if(!r.ok)throw new Error(u+' '+r.status);return type==='json'?r.json():r.arrayBuffer();});}
 function init(){if(ready)return ready;
-  ready=Promise.all([get('det.onnx'),get('rec.onnx'),get('keys.json','json')]).then(function(a){
+  ready=Promise.all([get('det.onnx'),get('rec.onnx'),get('keys.json','json'),ortFiles()]).then(function(a){
     var o={executionProviders:['wasm'],graphOptimizationLevel:'all'};
     return ort.InferenceSession.create(a[0],o).then(function(d){return ort.InferenceSession.create(a[1],o).then(function(r){return {det:d,rec:r,keys:[''].concat(a[2],[' '])};});});});
   ready.catch(function(){ready=null;});return ready;}

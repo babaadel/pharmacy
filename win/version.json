@@ -1,14 +1,14 @@
 {
- "ver": "1.7.20",
- "n": 31,
- "notes": "قراءة فواتير الشركات الأخرى (رحمة، سوماف، وما يشبههما): يُحلّ كل سطر حسابياً (الكمية × السعر = المبلغ) مهما كان ترتيب الأعمدة، فتصحّ الكمية والسعر والمبلغ، وتُقرأ التشغيلة وتاريخ الانتهاء، وتُكمَل الأسطر التي اختلّت قراءتها من مجموع الفاتورة. وتُقرأ الفاتورة التي تبدأ بالكمية ثم التشغيلة ثم الاسم.",
- "notesFr": "Lecture des factures d'autres fournisseurs (Rahma, Somaphar et similaires) : chaque ligne est résolue par le calcul (quantité × prix = montant) quel que soit l'ordre des colonnes ; quantité, prix et montant deviennent justes, le lot et la date d'expiration sont lus, et les lignes mal lues sont complétées à partir du total de la facture. Les factures qui commencent par la quantité puis le lot puis le nom sont aussi lues.",
+ "ver": "1.7.21",
+ "n": 32,
+ "notes": "قارئ جديد للفواتير أدق بكثير، يعمل على هذا الجهاز بدون إنترنت. جُرّب على فواتير رحمة وشنقيط وسوماف وموريميديس. هذا التحديث كبير (نحو 42 ميغا) مرة واحدة. القارئ القديم يبقى احتياطاً.",
+ "notesFr": "Nouveau lecteur de factures, beaucoup plus précis, qui fonctionne sur cet ordinateur sans internet. Essayé sur des factures Rahma, Chinguitty, Somaphar et Maurimedis. Mise à jour volumineuse (environ 42 Mo), une seule fois. L'ancien lecteur reste en secours.",
  "files": [
   {
    "p": "index.html",
    "u": "index.html",
-   "h": "c4ab9c96dddd8c2078b587703438a5fa0a3f6450b7d362bde137d9d14afddf5e",
-   "s": 586326
+   "h": "04df16debbd4c01299a3244a034b284df81a2af827394630faeff357cc76d80d",
+   "s": 600415
   },
   {
    "p": "server.js",
@@ -75,6 +75,54 @@
    "u": "../vendor/tesseract/core/tesseract-core-simd-lstm.wasm.js",
    "h": "ce20eda9533cbed1e6c2b4276fbae1e0adc61b6754b5513084be601787b457cf",
    "s": 3938657
+  },
+  {
+   "p": "vendor/ppocr/worker.js",
+   "u": "../vendor/ppocr/worker.js",
+   "h": "41b438c5a7bfef7aaf5a1c5fee4a794d5a7a14b09099b0d1d8ab5e584df2461d",
+   "s": 7421
+  },
+  {
+   "p": "vendor/ppocr/ort.wasm.min.js",
+   "u": "../vendor/ppocr/ort.wasm.min.js",
+   "h": "65e09376df69107e881b5c34d2d37aed333a366b6d941073ec518168e269b87d",
+   "s": 48327
+  },
+  {
+   "p": "vendor/ppocr/ort-wasm-simd-threaded.mjs",
+   "u": "../vendor/ppocr/ort-wasm-simd-threaded.mjs",
+   "h": "30dd851d9c00622940500f71ddd2ff8820c5cb65270816080175b958705385a8",
+   "s": 20856
+  },
+  {
+   "p": "vendor/ppocr/ort-wasm-simd-threaded.wasm",
+   "u": "../vendor/ppocr/ort-wasm-simd-threaded.wasm",
+   "h": "71aef04959c5c1b6de461b6538e2058e306610034a85aad2742d0c7fd4533fe4",
+   "s": 11210254
+  },
+  {
+   "p": "vendor/ppocr/keys.json",
+   "u": "../vendor/ppocr/keys.json",
+   "h": "46f800890c516f8a4e9e9d690f1ef9dc8d36782333463363d80307d572acb8be",
+   "s": 131073
+  },
+  {
+   "p": "vendor/ppocr/det.onnx",
+   "u": "../vendor/ppocr/det.onnx",
+   "h": "090f04abcd9d9a7498bc4ebf677e4cb9bdce1fe4197ddb7e529f1ef44e1ff94f",
+   "s": 9929594
+  },
+  {
+   "p": "vendor/ppocr/rec.onnx",
+   "u": "../vendor/ppocr/rec.onnx",
+   "h": "6f327246b50388f3c176ae304bd95767ea6dc0c9ae92153ef8cbe210b3c14884",
+   "s": 21234383
+  },
+  {
+   "p": "vendor/ppocr/NOTICE.txt",
+   "u": "../vendor/ppocr/NOTICE.txt",
+   "h": "552af678e0cc4a9e44822a6c3ba9b480567b1d61c1ed210aa865572e521972a2",
+   "s": 398
   }
  ]
 }
